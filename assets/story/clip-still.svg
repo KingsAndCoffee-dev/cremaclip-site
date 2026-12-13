@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" role="img" aria-label="Clip frame: a full-court trick shot about to drop in">
+<rect width="360" height="640" fill="#140F0C"/>
+<circle cx="262" cy="170" r="54" fill="#E8A33D" opacity="0.85"/>
+<rect x="0" y="300" width="70" height="340" fill="#16110E"/>
+<rect x="84" y="250" width="56" height="390" fill="#221A16"/>
+<rect x="96" y="272" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="306" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="340" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="374" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="408" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="442" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="476" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="96" y="510" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="272" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="306" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="340" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="374" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="408" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="442" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="476" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="120" y="510" width="10" height="14" rx="1" fill="#E8A33D" opacity="0.5"/>
+<rect x="0" y="520" width="360" height="120" fill="#2A211B"/>
+<rect x="0" y="520" width="360" height="4" fill="#3A2E25"/>
+<rect x="318" y="300" width="8" height="220" fill="#3A2E25"/>
+<rect x="286" y="286" width="46" height="34" rx="2" fill="#221A16" stroke="#AA9B8A" stroke-width="2"/>
+<path d="M272 328 L278 354 L292 354 L298 328 M280 328 L284 354 M290 328 L286 354" fill="none" stroke="#F0E4D2" stroke-width="2" opacity="0.7"/>
+<rect x="268" y="324" width="34" height="5" rx="2" fill="#E8A33D"/>
+<circle cx="70" cy="438" r="9" fill="#F0E4D2"/>
+<rect x="63" y="449" width="14" height="26" rx="4" fill="#F0E4D2"/>
+<path d="M66 474 L62 518 M74 474 L80 518" stroke="#F0E4D2" stroke-width="5" stroke-linecap="round"/>
+<path d="M66 453 L60 428 M74 453 L82 428" stroke="#F0E4D2" stroke-width="4" stroke-linecap="round"/>
+<circle cx="100" cy="350" r="2.5" fill="#AA9B8A" opacity="0.25"/>
+<circle cx="140" cy="300" r="2.5" fill="#AA9B8A" opacity="0.40"/>
+<circle cx="180" cy="274" r="2.5" fill="#AA9B8A" opacity="0.55"/>
+<circle cx="250" cy="280" r="9" fill="#E8A33D" stroke="#140F0C" stroke-width="1.5"/>
+</svg>
