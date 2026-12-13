@@ -41,6 +41,18 @@ def strip_motion_ok_blocks(css: str) -> str:
     return "".join(out)
 
 
+def keyframe_blocks(css: str) -> list[str]:
+    """The body of every @keyframes block (brace-balanced), so later rules are not read as frames."""
+    blocks = []
+    for m in re.finditer(r"@keyframes[^{]*\{", css):
+        depth, j = 1, m.end()
+        while j < len(css) and depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            j += 1
+        blocks.append(css[m.end():j - 1])
+    return blocks
+
+
 def check(page: Path) -> tuple[list[tuple[str, bool, str]], int]:
     # A canonical link names the page itself; it loads nothing.
     html = re.sub(r'<link[^>]+rel="canonical"[^>]*>', "", page.read_text())
@@ -62,7 +74,7 @@ def check(page: Path) -> tuple[list[tuple[str, bool, str]], int]:
         motion_css += "\n" + js
     layout_motion = sorted(set(
         re.findall(rf"transition(?:-property)?\s*:\s*[^;]*\b({LAYOUT_PROPS})\b", motion_css)
-        + re.findall(rf"@keyframes[^{{]*\{{[^@]*?\b({LAYOUT_PROPS})\s*:", css)
+        + [prop for block in keyframe_blocks(css) for prop in re.findall(rf"[{{;\s]({LAYOUT_PROPS})\s*:", block)]
     ))
 
     plain = strip_motion_ok_blocks(css)

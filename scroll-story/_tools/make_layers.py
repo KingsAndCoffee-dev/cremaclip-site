@@ -83,30 +83,40 @@ def trim_handle() -> str:
     return svg(w, h, body, "Trim handle")
 
 
-def clip_still() -> str:
-    """Original flat art for the 9:16 clip: dusk rooftop, a player stepping off the edge."""
-    w, h = 360, 640
+def court(ball: tuple[int, int] | None) -> list[str]:
+    """Dusk court: sun, buildings, a hoop, a player mid-shot. Ball drawn where given."""
     parts = [
-        f'<rect width="{w}" height="{h}" fill="{BG}"/>',
+        f'<rect width="360" height="640" fill="{BG}"/>',
         f'<circle cx="262" cy="170" r="54" fill="{AMBER}" opacity="0.85"/>',
         f'<rect x="0" y="300" width="70" height="340" fill="{BG2}"/>',
         f'<rect x="84" y="250" width="56" height="390" fill="{PANEL}"/>',
-        f'<rect x="232" y="280" width="128" height="360" fill="{BG2}"/>',
     ]
     for x in (96, 120):
-        for y in range(272, 560, 34):
+        for y in range(272, 520, 34):
             parts.append(f'<rect x="{x}" y="{y}" width="10" height="14" rx="1" fill="{AMBER}" opacity="0.5"/>')
-    # The roof the player walks off, then the player mid-step.
     parts += [
-        f'<rect x="140" y="380" width="92" height="260" fill="{FILL}"/>',
-        f'<rect x="136" y="372" width="100" height="10" rx="2" fill="{LINE}"/>',
-        f'<circle cx="244" cy="334" r="9" fill="{CREAM}"/>',
-        f'<rect x="237" y="345" width="14" height="24" rx="4" fill="{CREAM}"/>',
-        f'<path d="M240 368 L232 388 M249 368 L262 382" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/>',
-        f'<path d="M238 350 L226 340 M250 350 L264 342" stroke="{CREAM}" stroke-width="4" stroke-linecap="round"/>',
-        f'<path d="M270 330 q10 6 4 16 M278 318 q14 10 6 26" fill="none" stroke="{MUTED}" stroke-width="2" stroke-linecap="round"/>',
+        f'<rect x="0" y="520" width="360" height="120" fill="{FILL}"/>',
+        f'<rect x="0" y="520" width="360" height="4" fill="{LINE}"/>',
+        f'<rect x="318" y="300" width="8" height="220" fill="{LINE}"/>',
+        f'<rect x="286" y="286" width="46" height="34" rx="2" fill="{PANEL}" stroke="{MUTED}" stroke-width="2"/>',
+        f'<path d="M272 328 L278 354 L292 354 L298 328 M280 328 L284 354 M290 328 L286 354" fill="none" stroke="{CREAM}" stroke-width="2" opacity="0.7"/>',
+        f'<rect x="268" y="324" width="34" height="5" rx="2" fill="{AMBER}"/>',
+        f'<circle cx="70" cy="438" r="9" fill="{CREAM}"/>',
+        f'<rect x="63" y="449" width="14" height="26" rx="4" fill="{CREAM}"/>',
+        f'<path d="M66 474 L62 518 M74 474 L80 518" stroke="{CREAM}" stroke-width="5" stroke-linecap="round"/>',
+        f'<path d="M66 453 L60 428 M74 453 L82 428" stroke="{CREAM}" stroke-width="4" stroke-linecap="round"/>',
     ]
-    return svg(w, h, "\n".join(parts) + "\n", "Clip frame: player steps off a rooftop at dusk")
+    if ball:
+        bx, by = ball
+        for i, (dx, dy) in enumerate(((-150, 70), (-110, 20), (-70, -6))):
+            parts.append(f'<circle cx="{bx + dx}" cy="{by + dy}" r="2.5" fill="{MUTED}" opacity="{0.25 + i * 0.15:.2f}"/>')
+        parts.append(f'<circle cx="{bx}" cy="{by}" r="9" fill="{AMBER}" stroke="{BG}" stroke-width="1.5"/>')
+    return parts
+
+
+def clip_still() -> str:
+    """Original flat art for the 9:16 clip: a full-court trick shot at dusk, ball about to drop in."""
+    return svg(360, 640, "\n".join(court((250, 280))) + "\n", "Clip frame: a full-court trick shot about to drop in")
 
 
 def phone_frame() -> str:

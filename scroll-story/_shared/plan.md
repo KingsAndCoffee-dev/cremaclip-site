@@ -15,6 +15,7 @@ Status: draft. Nothing is built until Stephen OKs it. Research: Gemini 4 Carbon 
 ## 1. cremaclip.com (`~/Developer/cremaclip-site`, branch `scroll-story`)
 Brand: Night Roast (Stephen's apps). Calm, crafted, "coffee shop after hours". Mona Sans 800 headings, Outfit body, amber `#E8A33D` accent, radius ladder, no pills.
 Tech: plain HTML/CSS plus GSAP ScrollTrigger (free licence, loaded deferred) as the one scroll engine for reveals and the pinned stage. No smooth-scroll library.
+Decision 2026-12-13 (after stage 05, Stephen: "kinda boring"): all four punch-ups added. Scenes are scrubbed by scroll (--t per scene, rewinds), the hero is alive (stream drifts, playhead sweeps, app steam, headline words land), the clip plays as animated art, and the look is bolder (huge type, amber Local-first block, 8.7 and a 1-to-3 counter that count with scroll). The example clip is a full-court trick shot, not a rooftop fall (Stephen: too dark).
 Decision 2026-12-13 (stage 04): reveals use a ~25-line script of our own (IntersectionObserver + one passive scroll listener) instead of GSAP: no download, no dependency, ~4 KB. Stage 05 tries the pinned stage the same way (CSS sticky + scroll progress); GSAP only if that falls short, and only after Stephen OKs the download.
 
 Story, top to bottom:
