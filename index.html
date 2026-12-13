@@ -193,6 +193,25 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   html.motion .versions:not(.in) .version:nth-child(3) { transform: translateX(-70%) rotate(7deg); }
 }
 
+/* Stage 05: the one pinned stage. Wide, tall enough windows with motion allowed only (html.pin);
+   anywhere else the three beats stay stacked as in stage 03. */
+.beat-steps { display: none; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 740px) {
+  html.pin .find { height: 330vh; padding-block: 0; }
+  html.pin .find > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 4vh, 40px); }
+  html.pin .find h2 { margin-bottom: 0; }
+  html.pin .beats { display: grid; }
+  html.pin .beat { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); pointer-events: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  html.pin .beat.active { opacity: 1; transform: none; pointer-events: auto; }
+  html.pin .beat.past { transform: translateY(-28px); }
+  html.pin .cut .phone { width: min(240px, 60%, 30vh); }
+  html.pin .beat-steps { display: flex; gap: 8px; list-style: none; font-size: 13px; color: var(--faint); }
+  html.pin .beat-steps li { display: flex; align-items: center; gap: 8px; }
+  html.pin .beat-steps li + li::before { content: ""; width: 28px; height: 2px; border-radius: 1px; background: var(--line); }
+  html.pin .beat-steps li.on { color: var(--cream); }
+  html.pin .beat-steps li.on::before { background: var(--amber); }
+}
+
 @media (max-width: 767px) {
   .beat { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: minmax(0, 1fr); }
@@ -230,6 +249,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   <section class="find" aria-labelledby="find-title" data-scroll="pin">
     <div class="wrap">
       <h2 id="find-title" data-reveal>Three hours in. Thirty seconds out.</h2>
+      <ol class="beat-steps" aria-hidden="true"><li class="on">Listen</li><li>Cut</li><li>Pick</li></ol>
       <div class="beats">
         <article class="beat" data-beat="listen">
           <div class="beat-copy" data-reveal>
@@ -337,9 +357,47 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   if (!matchMedia("(prefers-reduced-motion: no-preference)").matches || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("motion");
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      // While pinned, a beat's parts wait until that beat is shown (see show()).
+      const beat = e.target.closest(".beat");
+      if (beat && document.documentElement.classList.contains("pin") && !beat.classList.contains("active")) continue;
+      e.target.classList.add("in");
+      seen.unobserve(e.target);
+    }
   }, { rootMargin: "0px 0px -18% 0px" });
   document.querySelectorAll("[data-reveal], [data-watch]").forEach((el) => seen.observe(el));
+
+  // Stage 05: pin "Find the moment" and step through its three beats with scroll.
+  const pinQuery = matchMedia("(min-width: 768px) and (min-height: 740px)");
+  const find = document.querySelector(".find");
+  const beats = [...find.querySelectorAll(".beat")];
+  const steps = [...find.querySelectorAll(".beat-steps li")];
+  let shown = -1;
+  const show = (index) => {
+    if (index === shown) return;
+    shown = index;
+    beats.forEach((beat, i) => {
+      beat.classList.toggle("active", i === index);
+      beat.classList.toggle("past", i < index);
+      // A beat's own reveals play the first time it is shown.
+      if (i === index) beat.querySelectorAll("[data-reveal]").forEach((el) => { el.classList.add("in"); seen.unobserve(el); });
+    });
+    steps.forEach((step, i) => step.classList.toggle("on", i <= index));
+  };
+  const step = () => {
+    if (!document.documentElement.classList.contains("pin")) return;
+    const box = find.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - innerHeight)));
+    show(Math.min(beats.length - 1, Math.floor(progress * beats.length)));
+  };
+  const setPin = () => {
+    document.documentElement.classList.toggle("pin", pinQuery.matches);
+    if (!pinQuery.matches) { beats.forEach((b) => b.classList.remove("active", "past")); shown = -1; }
+    step();
+  };
+  pinQuery.addEventListener("change", setPin);
+  setPin();
 
   const line = document.querySelector(".crema");
   let frame = 0;
@@ -348,6 +406,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
     // Empty at the top; full after about half a screen of scrolling.
     const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.45)));
     line.style.setProperty("--p", p.toFixed(3));
+    step();
   };
   addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(draw); }, { passive: true });
   addEventListener("resize", draw, { passive: true });
