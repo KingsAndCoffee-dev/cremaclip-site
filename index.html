@@ -39,6 +39,7 @@
   --wrap: 1120px;
   --gutter: clamp(20px, 5vw, 48px);
   --section: clamp(88px, 14vh, 160px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,8 +105,8 @@ section { padding-block: var(--section); }
 .phone .still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 14px; }
 .phone .frame { inset: 0; width: 100%; height: 100%; }
 .phone .handle { top: 46%; width: 12px; height: 40px; }
-.phone .handle.in { left: 10px; }
-.phone .handle.out { right: 10px; }
+.phone .handle.start { left: 10px; }
+.phone .handle.end { right: 10px; }
 .caption {
   position: absolute; left: 8%; right: 8%; bottom: 14%;
   text-align: center; font: 800 clamp(17px, 2vw, 22px)/1.15 "Mona Sans", sans-serif; font-stretch: 112%;
@@ -149,6 +150,49 @@ section { padding-block: var(--section); }
 
 footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
 
+/* Stage 04 reveals. Only with motion allowed AND the script running (html.motion), so reduced
+   motion and no-JS show the finished page. Transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  html.motion [data-reveal].in { opacity: 1; transform: none; }
+
+  html.motion .crema { transform: scaleX(var(--p, 0)); }
+
+  html.motion .transcript mark { position: relative; box-shadow: none; opacity: 0.4; transition: opacity 0.5s var(--ease); }
+  html.motion .transcript mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--amber); transform: scaleX(0); transform-origin: left center; transition: transform 0.5s var(--ease); }
+  html.motion .in .transcript mark { opacity: 1; }
+  html.motion .in .transcript mark::after { transform: none; }
+  html.motion .in .transcript mark:nth-of-type(2), html.motion .in .transcript mark:nth-of-type(2)::after { transition-delay: 0.45s; }
+  html.motion .in .transcript mark:nth-of-type(3), html.motion .in .transcript mark:nth-of-type(3)::after { transition-delay: 0.9s; }
+  html.motion .moments span { opacity: 0; transform: translateY(10px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
+  html.motion .in .moments span { opacity: 1; transform: none; }
+  html.motion .in .moments span:nth-child(1) { transition-delay: 1.2s; }
+  html.motion .in .moments span:nth-child(2) { transition-delay: 1.35s; }
+  html.motion .in .moments span:nth-child(3) { transition-delay: 1.5s; }
+
+  html.motion .cut .phone { opacity: 0; transform: scale(0.9); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  html.motion .cut.in .phone { opacity: 1; transform: none; }
+  html.motion .cut .handle { transition: transform 0.6s var(--ease) 0.5s; }
+  html.motion .cut .handle.start { transform: translateX(-26px); }
+  html.motion .cut .handle.end { transform: translateX(26px); }
+  html.motion .cut.in .handle.start, html.motion .cut.in .handle.end { transform: none; }
+  html.motion .cut .caption .on { opacity: 0.25; transition: opacity 0.25s linear; }
+  html.motion .cut.in .caption .on { opacity: 1; }
+  html.motion .cut.in .caption .on:nth-child(1) { transition-delay: 1s; }
+  html.motion .cut.in .caption .on:nth-child(2) { transition-delay: 1.3s; }
+  html.motion .cut.in .caption .on:nth-child(3) { transition-delay: 1.55s; }
+
+  html.motion .pick .bar i { transform: scaleX(0); transition: transform 0.9s var(--ease); }
+  html.motion .pick.in .bar i { transform: none; }
+  html.motion .pick.in li:nth-child(2) .bar i { transition-delay: 0.15s; }
+  html.motion .pick.in li:nth-child(3) .bar i { transition-delay: 0.3s; }
+
+  html.motion .versions .version { transition: transform 0.8s var(--ease), opacity 0.8s var(--ease); }
+  html.motion .versions:not(.in) .version { opacity: 0.6; }
+  html.motion .versions:not(.in) .version:nth-child(1) { transform: translateX(70%) rotate(-7deg); }
+  html.motion .versions:not(.in) .version:nth-child(3) { transform: translateX(-70%) rotate(7deg); }
+}
+
 @media (max-width: 767px) {
   .beat { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: minmax(0, 1fr); }
@@ -173,7 +217,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   <section class="pour" aria-labelledby="pour-title">
     <div class="wrap">
       <h1 id="pour-title">Find the clip in the whole stream.</h1>
-      <p class="lede">Crema Clip listens to your VOD and pulls the moments worth posting.</p>
+      <p class="lede" data-reveal>Crema Clip listens to your VOD and pulls the moments worth posting.</p>
       <div class="stream">
         <div class="stream-meta"><span>0:00</span><span>3:00:00</span></div>
         <img src="assets/story/timeline-stream.svg" width="1440" height="120" alt="A three-hour stream timeline with three loud moments marked in amber">
@@ -185,14 +229,14 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   <!-- 2 · Find the moment (the pinned stage in stage 05; stacked beats here) -->
   <section class="find" aria-labelledby="find-title" data-scroll="pin">
     <div class="wrap">
-      <h2 id="find-title">Three hours in. Thirty seconds out.</h2>
+      <h2 id="find-title" data-reveal>Three hours in. Thirty seconds out.</h2>
       <div class="beats">
         <article class="beat" data-beat="listen">
-          <div class="beat-copy">
+          <div class="beat-copy" data-reveal>
             <h3>Listen</h3>
             <p><strong>It reads the whole stream.</strong> Every word is transcribed on your Mac, and the lines where something happens light up.</p>
           </div>
-          <div class="panel">
+          <div class="panel" data-reveal>
             <p class="transcript">so we drop in hot and <mark>wait, did you see that?</mark> the guy just <mark>walks off the roof</mark> by himself and I'm like <mark>no way, clip that</mark> anyway let's loot and keep going</p>
             <img src="assets/story/waveform.svg" width="720" height="40" alt="">
             <p class="moments"><span>1:04:12</span><span>1:31:47</span><span>2:20:05</span> three moments found</p>
@@ -200,27 +244,27 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
         </article>
 
         <article class="beat" data-beat="cut">
-          <div class="beat-copy">
+          <div class="beat-copy" data-reveal>
             <h3>Cut</h3>
             <p><strong>The moment snaps into a vertical frame.</strong> The cut is trimmed tight to the action, with captions timed word by word.</p>
           </div>
-          <div class="panel cut">
+          <div class="panel cut" data-reveal>
             <div class="phone">
               <img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt="A player steps off a rooftop at dusk">
               <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
-              <img class="handle in" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
-              <img class="handle out" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
+              <img class="handle start" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
+              <img class="handle end" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
               <p class="caption"><span class="on">NO WAY,</span> <span class="on">CLIP</span> <span class="on">THAT</span></p>
             </div>
           </div>
         </article>
 
         <article class="beat" data-beat="pick">
-          <div class="beat-copy">
+          <div class="beat-copy" data-reveal>
             <h3>Pick</h3>
             <p><strong>Every clip comes with its reasons.</strong> A score, and why it works, so you post the best one first.</p>
           </div>
-          <div class="panel pick">
+          <div class="panel pick" data-reveal>
             <div class="phone">
               <img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt="">
               <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
@@ -243,8 +287,8 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   <!-- 3 · Ship -->
   <section class="ship" aria-labelledby="ship-title">
     <div class="wrap">
-      <h2 id="ship-title">One clip. Every platform.</h2>
-      <div class="versions" data-scroll="fan">
+      <h2 id="ship-title" data-reveal>One clip. Every platform.</h2>
+      <div class="versions" data-scroll="fan" data-watch>
         <div class="version">
           <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span class="on">NO WAY, CLIP THAT</span></p></div>
           <p>TikTok</p>
@@ -287,5 +331,28 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
 <footer>
   <div class="wrap"><p>© 2026 Crema Clip</p></div>
 </footer>
+<script>
+/* Stage 04: reveals once in view; the crema line follows scroll. Nothing runs with reduced motion. */
+(() => {
+  if (!matchMedia("(prefers-reduced-motion: no-preference)").matches || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion");
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -18% 0px" });
+  document.querySelectorAll("[data-reveal], [data-watch]").forEach((el) => seen.observe(el));
+
+  const line = document.querySelector(".crema");
+  let frame = 0;
+  const draw = () => {
+    frame = 0;
+    // Empty at the top; full after about half a screen of scrolling.
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.45)));
+    line.style.setProperty("--p", p.toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(draw); }, { passive: true });
+  addEventListener("resize", draw, { passive: true });
+  draw();
+})();
+</script>
 </body>
 </html>

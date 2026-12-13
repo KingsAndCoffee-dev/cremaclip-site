@@ -15,6 +15,7 @@ Status: draft. Nothing is built until Stephen OKs it. Research: Gemini 4 Carbon 
 ## 1. cremaclip.com (`~/Developer/cremaclip-site`, branch `scroll-story`)
 Brand: Night Roast (Stephen's apps). Calm, crafted, "coffee shop after hours". Mona Sans 800 headings, Outfit body, amber `#E8A33D` accent, radius ladder, no pills.
 Tech: plain HTML/CSS plus GSAP ScrollTrigger (free licence, loaded deferred) as the one scroll engine for reveals and the pinned stage. No smooth-scroll library.
+Decision 2026-12-13 (stage 04): reveals use a ~25-line script of our own (IntersectionObserver + one passive scroll listener) instead of GSAP: no download, no dependency, ~4 KB. Stage 05 tries the pinned stage the same way (CSS sticky + scroll progress); GSAP only if that falls short, and only after Stephen OKs the download.
 
 Story, top to bottom:
 1. **Pour** (hero): a long stream timeline, dark. As you start scrolling, a single amber line runs along it, like crema settling.
