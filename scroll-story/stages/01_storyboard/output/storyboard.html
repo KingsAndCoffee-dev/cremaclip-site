@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cremaclip.com scroll storyboard</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(../../../../assets/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:Outfit;src:url(../../../../assets/Outfit-Variable.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#140F0C;--panel:#221A16;--fill:#2A211B;--line:#3A2E25;--cream:#F0E4D2;--muted:#AA9B8A;--faint:#8A7C6D;--amber:#E8A33D;--green:#7FCB7A;--red:#D2685A;--brown:#8B5A2B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.45 Outfit,system-ui,sans-serif;padding:24px}
+h1{font:800 30px/1.1 "Mona Sans",sans-serif;font-stretch:112%;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 24px;color:var(--muted);font-size:13px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.board{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:hidden}
+.frame.pinned{border-color:var(--amber);border-style:dashed}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.head h2{font:800 17px "Mona Sans",sans-serif;margin:0}
+.where{font-size:12px;color:var(--faint);white-space:nowrap}
+.scroll{height:6px;background:var(--fill);border-radius:3px;margin:0 0 10px;position:relative;overflow:hidden}
+.scroll i{position:absolute;inset:0 auto 0 0;background:var(--amber);border-radius:3px}
+.screen{aspect-ratio:16/10;background:var(--bg);border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}
+.note{margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.note li{padding-left:16px;position:relative;margin:3px 0}
+.note li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:2px;background:var(--amber)}
+.note li.rm::before{background:var(--green)}
+/* scene parts */
+.title{position:absolute;left:7%;top:12%;font:800 22px/1.05 "Mona Sans",sans-serif;font-stretch:112%;max-width:70%}
+.title small{display:block;font:400 11px Outfit,sans-serif;color:var(--muted);margin-top:6px}
+.tl{position:absolute;left:7%;right:7%;bottom:22%;height:26px;display:flex;gap:2px;align-items:flex-end}
+.tl span{flex:1;background:var(--line);border-radius:1px}
+.crema{position:absolute;left:7%;bottom:18%;height:3px;background:var(--amber);border-radius:2px;box-shadow:0 0 10px rgba(232,163,61,.6)}
+.moment{position:absolute;bottom:30%;width:9%;height:22%;border:2px solid var(--amber);border-radius:4px;background:rgba(232,163,61,.12)}
+.tx{position:absolute;left:7%;top:14%;width:46%;font-size:10px;line-height:1.6;color:var(--faint)}
+.tx mark{background:none;color:var(--cream);border-bottom:2px solid var(--amber)}
+.wave{position:absolute;right:7%;top:16%;width:36%;height:30%;display:flex;gap:2px;align-items:center}
+.wave span{flex:1;background:var(--brown);border-radius:1px}
+.phone{position:absolute;top:8%;bottom:8%;aspect-ratio:9/16;border:2px solid var(--cream);border-radius:10px;background:linear-gradient(rgba(240,228,210,.06),rgba(240,228,210,0));overflow:hidden}
+.handle{position:absolute;top:6%;bottom:6%;width:6px;background:var(--amber);border-radius:2px}
+.cap{position:absolute;left:8%;right:8%;bottom:16%;text-align:center;font:800 11px "Mona Sans",sans-serif;color:var(--cream)}
+.cap em{font-style:normal;color:var(--amber)}
+.score{position:absolute;right:7%;top:14%;width:40%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:10px}
+.score b{font:800 26px "Mona Sans",sans-serif;color:var(--amber);display:block}
+.bar{height:5px;background:var(--fill);border-radius:2px;margin:4px 0 6px}.bar i{display:block;height:100%;background:var(--green);border-radius:2px}
+.plat{position:absolute;bottom:12%;aspect-ratio:9/16;height:62%;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:grid;place-items:end center;padding-bottom:6px;font-size:9px;color:var(--muted)}
+.stat{position:absolute;top:30%;width:26%;text-align:center}
+.stat b{display:block;font:800 22px "Mona Sans",sans-serif;color:var(--cream)}
+.stat span{font-size:10px;color:var(--muted)}
+.btn{position:absolute;left:50%;top:58%;transform:translateX(-50%);background:var(--brown);color:var(--cream);font-weight:600;font-size:12px;padding:8px 16px;border-radius:6px}
+.arrow{position:absolute;font-size:11px;color:var(--amber);font-weight:600}
+.phonebox{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mini{width:120px;aspect-ratio:9/19;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px;font-size:8px;color:var(--muted);overflow:hidden}
+.mini div{background:var(--fill);border-radius:4px;margin-bottom:5px;height:22px}
+.mini div.a{background:rgba(232,163,61,.25);height:34px}
+.approve{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.approve h2{font:800 18px "Mona Sans",sans-serif;margin:0 0 8px}
+</style></head><body>
+<h1>cremaclip.com · scroll storyboard</h1>
+<p class="lede">Still frames of the scroll story. The amber bar on each card shows how far down the page you are. Dashed amber card = the one pinned stage (the screen stays put while you scroll).</p>
+<div class="legend"><span><b style="background:var(--amber)"></b>moves with scroll</span><span><b style="background:var(--green)"></b>reduced motion shows this instead</span><span><b style="border:2px dashed var(--amber)"></b>pinned</span></div>
+
+<div class="board">
+
+<section class="frame"><div class="head"><h2>1 · Pour</h2><span class="where">top of page</span></div>
+<div class="scroll"><i style="width:4%"></i></div>
+<div class="screen">
+ <div class="title">Find the clip in the whole stream.<small>Crema Clip listens to your VOD and pulls the moments worth posting.</small></div>
+ <div class="tl"><span style="height:30%"></span><span style="height:55%"></span><span style="height:40%"></span><span style="height:80%"></span><span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:90%"></span><span style="height:45%"></span><span style="height:30%"></span><span style="height:70%"></span><span style="height:50%"></span><span style="height:35%"></span><span style="height:65%"></span><span style="height:40%"></span><span style="height:85%"></span><span style="height:30%"></span><span style="height:55%"></span></div>
+ <div class="crema" style="width:38%"></div>
+ <span class="arrow" style="left:46%;bottom:9%">→ amber line grows as you scroll</span>
+</div>
+<ul class="note"><li>A 3-hour stream timeline. A thin amber line runs along it, like crema settling.</li><li class="rm">Reduced motion: the line is already full.</li></ul></section>
+
+<section class="frame pinned"><div class="head"><h2>2a · Listen</h2><span class="where">pinned, beat 1 of 3</span></div>
+<div class="scroll"><i style="width:22%"></i></div>
+<div class="screen">
+ <div class="tx">so we drop in hot and <mark>wait, did you see that?</mark> the guy just walks off the roof by himself and I'm like <mark>no way, clip that</mark> anyway let's loot and keep going</div>
+ <div class="wave"><span style="height:20%"></span><span style="height:45%"></span><span style="height:30%"></span><span style="height:90%"></span><span style="height:100%"></span><span style="height:70%"></span><span style="height:35%"></span><span style="height:20%"></span><span style="height:55%"></span><span style="height:30%"></span><span style="height:15%"></span></div>
+ <div class="tl"><span style="height:30%"></span><span style="height:55%"></span><span style="height:40%"></span><span style="height:80%"></span><span style="height:35%"></span><span style="height:60%"></span><span style="height:25%"></span><span style="height:90%"></span><span style="height:45%"></span><span style="height:30%"></span><span style="height:70%"></span><span style="height:50%"></span></div>
+ <div class="moment" style="left:22%"></div><div class="moment" style="left:50%"></div><div class="moment" style="left:72%"></div>
+</div>
+<ul class="note"><li>Transcript slides up; key words light amber one after another.</li><li>Three moments rise out of the timeline.</li><li class="rm">Reduced motion: all three boxes and highlights already shown.</li></ul></section>
+
+<section class="frame pinned"><div class="head"><h2>2b · Cut</h2><span class="where">pinned, beat 2 of 3</span></div>
+<div class="scroll"><i style="width:30%"></i></div>
+<div class="screen">
+ <div class="phone" style="left:38%"><div class="handle" style="left:4%"></div><div class="handle" style="right:4%"></div><div class="cap">NO WAY, <em>CLIP THAT</em></div></div>
+ <span class="arrow" style="left:8%;top:44%">moment →<br>snaps into 9:16</span>
+ <span class="arrow" style="right:6%;top:44%">← trim handles<br>close in</span>
+</div>
+<ul class="note"><li>The middle moment flies into a phone frame.</li><li>Trim handles slide inward; caption words turn amber in time.</li><li class="rm">Reduced motion: the finished 9:16 frame, captions on.</li></ul></section>
+
+<section class="frame pinned"><div class="head"><h2>2c · Pick</h2><span class="where">pinned, beat 3 of 3</span></div>
+<div class="scroll"><i style="width:38%"></i></div>
+<div class="screen">
+ <div class="phone" style="left:8%"><div class="cap">NO WAY, <em>CLIP THAT</em></div></div>
+ <div class="score"><b>8.7</b>why this one<br>Hook<div class="bar"><i style="width:90%"></i></div>Payoff<div class="bar"><i style="width:85%"></i></div>Stands alone<div class="bar"><i style="width:78%"></i></div></div>
+</div>
+<ul class="note"><li>Clip slides left; its score and reasons slide in beside it.</li><li>Bars fill as you scroll. Text is real text, findable with Ctrl+F.</li><li class="rm">Reduced motion: bars already full.</li></ul></section>
+
+<section class="frame"><div class="head"><h2>3 · Ship</h2><span class="where">after the pin releases</span></div>
+<div class="scroll"><i style="width:56%"></i></div>
+<div class="screen">
+ <div class="plat" style="left:14%;transform:rotate(-6deg)">TikTok</div>
+ <div class="plat" style="left:39%">Reels</div>
+ <div class="plat" style="left:64%;transform:rotate(6deg)">Shorts</div>
+ <div class="title" style="top:6%;font-size:16px">One clip. Every platform.</div>
+</div>
+<ul class="note"><li>Three versions fan out from the clip, then settle straight.</li><li class="rm">Reduced motion: three frames side by side.</li></ul></section>
+
+<section class="frame"><div class="head"><h2>4 · Local first</h2><span class="where">calm section, no motion</span></div>
+<div class="scroll"><i style="width:74%"></i></div>
+<div class="screen">
+ <div class="title" style="top:8%;font-size:16px">Runs on your Mac. Light on it too.</div>
+ <div class="stat" style="left:6%"><b>0</b><span>uploads needed</span></div>
+ <div class="stat" style="left:37%"><b>~4 GB</b><span>peak memory, M1 Pro</span></div>
+ <div class="stat" style="left:68%"><b>Off</b><span>cloud, unless you turn it on</span></div>
+</div>
+<ul class="note"><li>Plain, still. Numbers from our own load tests.</li><li class="rm">Same in reduced motion.</li></ul></section>
+
+<section class="frame"><div class="head"><h2>5 · Download</h2><span class="where">bottom of page</span></div>
+<div class="scroll"><i style="width:100%"></i></div>
+<div class="screen">
+ <div class="title" style="left:0;right:0;max-width:none;text-align:center;top:26%;font-size:20px">Get Crema Clip</div>
+ <div class="btn">Download for Mac</div>
+</div>
+<ul class="note"><li>One clear button. No motion.</li></ul></section>
+
+<section class="frame"><div class="head"><h2>Phone</h2><span class="where">under 768 px wide</span></div>
+<div class="phonebox">
+ <div class="mini"><div class="a"></div><div></div><div></div><div class="a"></div><div></div></div>
+ <ul class="note" style="flex:1;min-width:150px"><li>No pinning on phones: each beat is a still card stacked down the page.</li><li>Simple fade-ups only.</li><li class="rm">Under 1.5 MB on first load.</li></ul>
+</div></section>
+
+</div>
+
+<div class="approve"><h2>To approve</h2>
+<ul class="note"><li>Order and wording of the 5 sections.</li><li>Gaming example in the transcript (swap for a podcast line if you prefer a neutral first impression).</li><li>Score bars shown publicly (hook, payoff, stands alone).</li><li>"~4 GB" figure: shows the 4B model; the default small model uses under 1 GB.</li></ul></div>
+</body></html>
