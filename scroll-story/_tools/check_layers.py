@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 STAGE = Path(__file__).resolve().parents[1] / "stages" / "02_ui-layers" / "output"
-LAYERS = STAGE / "layers"
+LAYERS = Path(__file__).resolve().parents[2] / "assets" / "story"
 PER_LAYER_BYTES = 16 * 1024
 TOTAL_BYTES = 64 * 1024  # a small slice of the plan's 1.5 MB first-load budget
 TOKENS = {"#140f0c", "#16110e", "#221a16", "#2a211b", "#3a2e25", "#f0e4d2", "#aa9b8a",

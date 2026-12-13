@@ -13,7 +13,7 @@ import math
 import random
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "stages" / "02_ui-layers" / "output" / "layers"
+OUT = Path(__file__).resolve().parents[2] / "assets" / "story"
 
 # Night Roast tokens (crema-clip docs/DESIGN.md). check_layers.py allows only these.
 BG, BG2, PANEL, FILL, LINE = "#140F0C", "#16110E", "#221A16", "#2A211B", "#3A2E25"
