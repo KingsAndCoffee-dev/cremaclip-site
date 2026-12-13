@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Scroll story · stage 02 layers</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(../../../../assets/MonaSans-Variable.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:Outfit;src:url(../../../../assets/Outfit-Variable.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#140F0C;--panel:#221A16;--line:#3A2E25;--cream:#F0E4D2;--muted:#AA9B8A;--amber:#E8A33D;--green:#7FCB7A}
+body{margin:0;padding:24px;background:var(--bg);color:var(--cream);font:15px/1.45 Outfit,system-ui,sans-serif}
+h1{font:800 28px/1.1 "Mona Sans",sans-serif;font-stretch:112%;margin:0 0 6px}
+p{color:var(--muted);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:hidden}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+figcaption b{color:var(--amber);font-weight:600}
+.wide{grid-column:1/-1}
+.stage{position:relative;width:182px;height:322px;margin:0 auto}
+.stage img{position:absolute}
+.ok{color:var(--green)}
+</style></head><body>
+<h1>Stage 02 · app UI layers</h1>
+<p>Five small vector layers drawn from the editor's own shapes and Night Roast colours. No stream footage, so nothing private ends up on the site. <span class="ok">Check: pass, 26 KB total.</span></p>
+<div class="grid">
+<figure class="wide"><img src="layers/timeline-stream.svg" alt=""><figcaption><b>timeline-stream</b> · Pour + Listen: 3 hours, one bar a minute; the three picked moments stand tall in amber. 13.7 KB</figcaption></figure>
+<figure class="wide"><img src="layers/waveform.svg" alt=""><figcaption><b>waveform</b> · Listen: the editor's timeline track and waveform. 9.2 KB</figcaption></figure>
+<figure><img src="layers/clip-still.svg" alt="" style="width:180px"><figcaption><b>clip-still</b> · Cut: original flat art for the 9:16 clip (player walks off the roof). 2.5 KB</figcaption></figure>
+<figure><div class="stage"><img src="layers/clip-still.svg" alt="" style="left:1px;top:1px;width:180px"><img src="layers/phone-frame.svg" alt="" style="left:0;top:0;width:182px"><img src="layers/trim-handle.svg" alt="" style="left:14px;top:141px;height:40px"><img src="layers/trim-handle.svg" alt="" style="right:14px;top:141px;height:40px"></div><figcaption><b>phone-frame + trim-handle</b> · how beat 2b stacks: clip, frame, handles closing in. 0.5 KB</figcaption></figure>
+</div>
+</body></html>
