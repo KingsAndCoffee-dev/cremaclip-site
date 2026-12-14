@@ -43,13 +43,14 @@
   --gutter: clamp(20px, 5vw, 48px);
   --section: clamp(64px, 11vh, 128px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --amber-35: rgb(232 163 61 / 0.35); --amber-60: rgb(232 163 61 / 0.6); --amber-70: rgb(232 163 61 / 0.7); --cream-70: rgb(240 228 210 / 0.7);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color-scheme: dark; }
 body { background: var(--bg); color: var(--cream); font: 400 17px/1.55 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; overflow-x: clip; }
 img, svg { display: block; max-width: 100%; height: auto; }
-::selection { background: rgb(232 163 61 / 0.35); }
+::selection { background: var(--amber-35); }
 
 h1, h2, .display { font-family: "Mona Sans", sans-serif; font-weight: 800; font-stretch: 112%; line-height: 0.98; letter-spacing: -0.015em; }
 h1 { font-size: clamp(52px, 9.4vw, 148px); max-width: 11ch; }
@@ -83,7 +84,7 @@ section { padding-block: var(--section); }
 .river-track img { height: 100%; width: auto; max-width: none; }
 .sweep { display: none; }
 .stream-meta { display: flex; justify-content: space-between; color: var(--faint); font-size: 13px; margin-top: 12px; }
-.crema { height: 4px; margin-top: 10px; border-radius: 2px; background: var(--amber); box-shadow: 0 0 16px rgb(232 163 61 / 0.6); transform-origin: left center; }
+.crema { height: 4px; margin-top: 10px; background: var(--amber); box-shadow: 0 0 16px var(--amber-60); transform-origin: left center; }
 
 /* 2 · Find the moment */
 .find h2 { max-width: 14ch; margin-bottom: clamp(40px, 7vh, 72px); }
@@ -105,8 +106,8 @@ section { padding-block: var(--section); }
 .cut { display: grid; place-items: center; }
 .phone { position: relative; width: min(290px, 72%); aspect-ratio: 364 / 644; }
 .phone > img, .phone > svg { position: absolute; }
-.phone .still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 14px; }
-.phone .scene { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: 14px; overflow: hidden; }
+.phone .still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: var(--r-16); }
+.phone .scene { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: var(--r-16); overflow: hidden; }
 .phone .frame { inset: 0; width: 100%; height: 100%; }
 .phone .handle { top: 46%; width: 12px; height: 40px; }
 .phone .handle.start { left: 10px; }
@@ -122,8 +123,8 @@ section { padding-block: var(--section); }
 .why { margin-top: 18px; display: grid; gap: 12px; list-style: none; }
 .why li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 15px; }
 .why .num { color: var(--muted); font-variant-numeric: tabular-nums; }
-.bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; }
-.bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--amber); border-radius: 4px; transform-origin: left center; }
+.bar { grid-column: 1 / -1; height: 8px; background: var(--fill); overflow: hidden; }
+.bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--amber); transform-origin: left center; }
 
 /* 3 · Ship */
 .ship-head { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; margin-bottom: clamp(36px, 7vh, 72px); }
@@ -150,7 +151,7 @@ section { padding-block: var(--section); }
 .get h2 { font-size: clamp(56px, 11vw, 170px); margin-bottom: 18px; }
 .get .lede { margin: 0 auto 32px; }
 .soon { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: var(--r-8); background: var(--panel); border: 1px solid var(--line); font-weight: 600; font-size: 18px; }
-.led { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px rgb(232 163 61 / 0.7); }
+.led { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-70); }
 footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 767px) {
@@ -174,7 +175,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   html.motion .river { transform: translateX(calc(var(--t) * -12%)); }
   html.motion .river-track { animation: drift 60s linear infinite; }
   html.motion .sweep { display: block; position: absolute; inset: 0; animation: sweep 7s linear infinite; pointer-events: none; }
-  html.motion .sweep::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cream); box-shadow: 0 0 14px rgb(240 228 210 / 0.7); }
+  html.motion .sweep::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cream); box-shadow: 0 0 14px var(--cream-70); }
   html.motion .crema { transform: scaleX(var(--p, 0)); }
   html.motion .hero:not(.inview) :is(.river-track, .sweep, .steam, .steam-wisp, .steam-sway) { animation-play-state: paused; }
 
@@ -274,7 +275,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
     html.pin .beat-num { font-size: clamp(48px, 6vw, 88px); }
     html.pin .beat-steps { display: flex; gap: 8px; list-style: none; font-size: 13px; color: var(--faint); }
     html.pin .beat-steps li { display: flex; align-items: center; gap: 8px; }
-    html.pin .beat-steps li + li::before { content: ""; width: 32px; height: 2px; border-radius: 1px; background: var(--line); }
+    html.pin .beat-steps li + li::before { content: ""; width: 32px; height: 2px; background: var(--line); }
     html.pin .beat-steps li.on { color: var(--cream); }
     html.pin .beat-steps li.on::before { background: var(--amber); }
   }
