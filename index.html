@@ -74,11 +74,12 @@ section { padding-block: var(--section); }
 .brand-name { font: 800 18px "Mona Sans", sans-serif; font-stretch: 112%; }
 
 /* 1 · Hero */
-.hero { min-height: calc(100svh - 78px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(24px, 6vh, 72px) clamp(40px, 8vh, 96px); position: relative; }
+.hero { min-height: calc(100svh - 78px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(24px, 6vh, 72px) clamp(40px, 8vh, 96px); position: relative; overflow-x: clip; }
 .hero-copy { display: grid; gap: 24px; }
 .mark { position: relative; width: clamp(84px, 9vw, 120px); container-type: inline-size; }
 .mark img { width: 100%; }
 .land .w { display: inline-block; }
+.hot { color: var(--amber); position: relative; }
 .river { position: relative; margin-top: clamp(36px, 7vh, 80px); height: clamp(84px, 14vh, 150px); overflow: hidden; }
 .river-track { display: flex; height: 100%; width: max-content; }
 .river-track img { height: 100%; width: auto; max-width: none; }
@@ -177,6 +178,17 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   html.motion .sweep { display: block; position: absolute; inset: 0; animation: sweep 7s linear infinite; pointer-events: none; }
   html.motion .sweep::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cream); box-shadow: 0 0 14px var(--cream-70); }
   html.motion .crema { transform: scaleX(var(--p, 0)); }
+
+  /* Kinetic type: scroll pulls the headline apart word by word; scrolling back snaps it together.
+     Uses the translate/rotate properties so it stacks on top of the landing animation. */
+  html.motion .land .w { --s: calc(var(--t) * 2.2); --dir: calc(var(--i) - 3); translate: calc(var(--dir) * var(--s) * 34px) calc(var(--s) * (var(--i) * 9px - 30px)); rotate: calc(var(--dir) * var(--s) * 5deg); }
+  @keyframes flash { 0%, 100% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; transform: scale(1.25); } }
+  html.motion .hot::after { content: ""; position: absolute; inset: -0.1em -0.2em; border-radius: var(--r-8); background: var(--amber-35); filter: blur(10px); opacity: 0; animation: flash 1.1s var(--ease) 0.75s both; pointer-events: none; }
+
+  /* Parallax: copy, mug and stream move at three speeds; a fine pointer tilts the panels. */
+  html.motion .mark { translate: calc(var(--mx, 0) * 10px) calc(var(--t) * 60px + var(--my, 0) * 8px); }
+  html.motion .river { translate: 0 calc(var(--t) * -40px); }
+  html.motion .panel { transform: perspective(1100px) rotateY(calc(var(--mx, 0) * 4deg)) rotateX(calc(var(--my, 0) * -3deg)); }
   html.motion .hero:not(.inview) :is(.river-track, .sweep, .steam, .steam-wisp, .steam-sway) { animation-play-state: paused; }
 
   /* Steam: the app's mug steam (web/components/mug-steam.css), ported from the coming-soon page. */
@@ -243,10 +255,14 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   html.motion .scene .player { transform-box: fill-box; transform-origin: 50% 100%; animation: jump 5s var(--ease) infinite paused; }
   html.motion .scene .net { transform-box: fill-box; transform-origin: 50% 0; animation: swish 5s var(--ease) infinite paused; }
   html.motion .scene .world { animation: bump 5s linear infinite paused; }
-  html.motion .cut .caption span { animation: pop 5s var(--ease) infinite paused; }
-  html.motion .cut .caption span:nth-child(2) { animation-delay: 0.2s; }
-  html.motion .cut .caption span:nth-child(3) { animation-delay: 0.4s; }
-  html.motion .cut.playing :is(.ball, .player, .net, .world, .caption span) { animation-play-state: running; }
+  /* Every phone is a live clip: the scene plays and the caption pops in word by word. */
+  html.motion .phone .caption span { animation: pop 5s var(--ease) infinite paused; animation-delay: var(--d, 0s); }
+  html.motion .phone .caption span:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.2s); }
+  html.motion .phone .caption span:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.4s); }
+  html.motion .phone .scene * { animation-delay: var(--d, 0s); }
+  html.motion .version:nth-child(2) .phone { --d: -1.6s; }
+  html.motion .version:nth-child(3) .phone { --d: -3.2s; }
+  html.motion .playing :is(.ball, .player, .net, .world, .caption span) { animation-play-state: running; }
 
   html.motion .pick .phone { --k: clamp(0, calc(var(--t) * 3), 1); transform: translateX(calc((1 - var(--k)) * 50%)); opacity: var(--k); }
   html.motion .pick .scorebox { --k: clamp(0, calc((var(--t) - 0.1) * 4), 1); transform: translateX(calc((1 - var(--k)) * 40px)); opacity: var(--k); }
@@ -300,7 +316,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
         <img src="assets/app-icon-640.png" width="640" height="640" alt="">
         <span class="steam" aria-hidden="true"><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i></span>
       </div>
-      <h1 id="hero-title" class="land"><span class="w" style="--i: 0">Find</span> <span class="w" style="--i: 1">the</span> <span class="w" style="--i: 2">clip</span> <span class="w" style="--i: 3">in</span> <span class="w" style="--i: 4">the</span> <span class="w" style="--i: 5">whole</span> <span class="w" style="--i: 6">stream.</span></h1>
+      <h1 id="hero-title" class="land"><span class="w" style="--i: 0">Find</span> <span class="w" style="--i: 1">the</span> <span class="w hot" style="--i: 2">clip</span> <span class="w" style="--i: 3">in</span> <span class="w" style="--i: 4">the</span> <span class="w" style="--i: 5">whole</span> <span class="w" style="--i: 6">stream.</span></h1>
       <p class="lede land-late">Crema Clip listens to your VOD and pulls the moments worth posting.</p>
     </div>
     <div class="river" aria-hidden="true">
@@ -382,7 +398,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
             <div class="phone">
               <img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt="">
               <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
-              <p class="caption">NO WAY, CLIP THAT</p>
+              <p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p>
             </div>
             <div class="scorebox">
               <p class="score"><span class="sr">Score: 87 out of 100</span><span aria-hidden="true" data-score>87</span><small aria-hidden="true">/ 100</small></p>
@@ -407,15 +423,15 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
       </div>
       <div class="versions">
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption">NO WAY, CLIP THAT</p></div>
+          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
           <b>TikTok</b><span>9:16 · captions on</span>
         </div>
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption">NO WAY, CLIP THAT</p></div>
+          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
           <b>Reels</b><span>9:16 · captions on</span>
         </div>
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption">NO WAY, CLIP THAT</p></div>
+          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
           <b>Shorts</b><span>9:16 · captions on</span>
         </div>
       </div>
@@ -463,6 +479,14 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   const beats = [...document.querySelectorAll(".beat")];
   const steps = [...document.querySelectorAll(".beat-steps li")];
   const cut = $(".cut"), score = $("[data-score]"), count = $("[data-count]");
+  // Live clips: copy the cut scene into the other phones, so every phone plays.
+  const sceneSrc = $(".cut .scene");
+  document.querySelectorAll(".pick .still, .version .still").forEach((img) => {
+    const svg = sceneSrc.cloneNode(true);
+    svg.removeAttribute("role"); svg.removeAttribute("aria-label"); svg.setAttribute("aria-hidden", "true");
+    img.replaceWith(svg);
+  });
+  const pick = $(".pick");
   const pinQuery = matchMedia("(min-width: 768px) and (min-height: 740px)");
   let frame = 0;
 
@@ -499,15 +523,27 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
     const c = cut.getBoundingClientRect();
     const cutShown = root.classList.contains("pin") ? beats[1].classList.contains("active") : c.bottom > 0 && c.top < vh;
     cut.classList.toggle("playing", cutShown && c.bottom > 0 && c.top < vh);
+    const pk = pick.getBoundingClientRect();
+    const pickShown = root.classList.contains("pin") ? beats[2].classList.contains("active") : true;
+    pick.classList.toggle("playing", pickShown && pk.bottom > 0 && pk.top < vh);
 
     const s = ship.getBoundingClientRect();
     const st = clamp((vh - s.top) / (vh * 0.95));
     set(ship, "--t", st);
+    ship.classList.toggle("playing", s.bottom > 0 && s.top < vh);
     count.textContent = String(1 + Math.round(2 * clamp((st - 0.25) / 0.5)));
   };
   const request = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener("scroll", request, { passive: true });
   addEventListener("resize", request, { passive: true });
+  // Pointer tilt (mouse/trackpad only): -1..1 from the window centre, one rAF per move.
+  if (matchMedia("(pointer: fine)").matches) {
+    let tilt = 0, mx = 0, my = 0;
+    addEventListener("pointermove", (e) => {
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+      if (!tilt) tilt = requestAnimationFrame(() => { tilt = 0; set(root, "--mx", mx); set(root, "--my", my); });
+    }, { passive: true });
+  }
 
   // Hero loops (stream drift, playhead, steam) pause once the hero is off screen.
   new IntersectionObserver(([e]) => hero.classList.toggle("inview", e.isIntersecting)).observe(hero);
