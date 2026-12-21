@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crema Clip</title>
-<meta name="description" content="Crema Clip listens to your stream VOD and pulls the moments worth posting. Runs on your Mac.">
+<title>Crema Clip — Local AI Stream Clipper for Mac &amp; Windows</title>
+<meta name="description" content="Crema Clip listens to your stream VOD and pulls the moments worth posting. Built for Mac, Windows, and Linux.">
 <meta name="theme-color" content="#140F0C">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://cremaclip.com/">
@@ -41,20 +41,44 @@
   --r-4: 4px; --r-6: 6px; --r-8: 8px; --r-10: 10px; --r-12: 12px; --r-16: 16px;
   --wrap: 1180px;
   --gutter: clamp(20px, 5vw, 48px);
-  --section: clamp(64px, 11vh, 128px);
+  --section: clamp(36px, 5vh, 56px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --amber-35: rgb(232 163 61 / 0.35); --amber-60: rgb(232 163 61 / 0.6); --amber-70: rgb(232 163 61 / 0.7); --cream-70: rgb(240 228 210 / 0.7);
+  /* Canonical Crema Clip crisp-lighting tokens (from web/app/lights.css) */
+  --lt-cream: 255 244 224;
+  --lt-warm: 232 163 61;
+  --off-in: inset 0 0 0 0 transparent;
+  --off-out: 0 0 0 0 transparent;
+  --dur-light: 140ms;
+  --ease-light: cubic-bezier(0.2, 0, 0, 1);
+  --e1: 0 1px 0 rgb(0 0 0 / .35), 0 2px 6px -2px rgb(0 0 0 / .45);
+  --e2: 0 1px 0 rgb(0 0 0 / .40), 0 2px 6px rgb(0 0 0 / .30), 0 10px 22px -8px rgb(0 0 0 / .60);
+  --e3: 0 0 0 1px rgb(0 0 0 / .65), 0 2px 4px rgb(0 0 0 / .30),
+        0 14px 28px -10px rgb(0 0 0 / .55), 0 36px 72px -20px rgb(0 0 0 / .65);
+  --edge-light: inset 0 1px 0 rgb(240 228 210 / .11), inset 0 0 0 1px rgb(240 228 210 / .03);
+  --rim-amber: inset 0 -1px 0 rgb(var(--lt-warm) / .18);
+  --top-wash: rgb(var(--lt-cream) / .05);
+  --hair-dark: rgb(0 0 0 / .48);
+  --hair-light: rgb(240 228 210 / .07);
+  --amber-bounce: rgb(var(--lt-warm) / .38);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color-scheme: dark; }
-body { background: var(--bg); color: var(--cream); font: 400 17px/1.55 Outfit, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-synthesis: none; overflow-x: clip; }
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .94  0 0 0 0 .89  0 0 0 0 .82  .11 0 0 0 -.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  color: var(--cream); font: 400 17px/1.55 Outfit, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; font-synthesis: none; overflow-x: clip;
+}
 img, svg { display: block; max-width: 100%; height: auto; }
 ::selection { background: var(--amber-35); }
 
 h1, h2, .display { font-family: "Mona Sans", sans-serif; font-weight: 800; font-stretch: 112%; line-height: 0.98; letter-spacing: -0.015em; }
-h1 { font-size: clamp(52px, 9.4vw, 148px); max-width: 11ch; }
-h2 { font-size: clamp(38px, 6.2vw, 92px); text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.2vw, 68px); max-width: 16ch; }
+h2 { font-size: clamp(28px, 3.6vw, 44px); text-wrap: balance; }
 h3 { font: 600 13px/1.2 Outfit, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
 p { text-wrap: pretty; }
 .lede { color: var(--muted); font-size: clamp(18px, 1.7vw, 22px); max-width: 40ch; }
@@ -67,17 +91,85 @@ p { text-wrap: pretty; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 section { padding-block: var(--section); }
 
-.top { padding-block: 22px; position: relative; z-index: 2; }
-.top .wrap { display: flex; align-items: center; gap: 10px; }
-.brand-icon { width: 34px; height: 34px; border-radius: var(--r-8); overflow: hidden; }
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto 0; height: 520px; pointer-events: none; z-index: 0;
+  background: var(--top-wash); mask-image: linear-gradient(to bottom, #000, transparent);
+}
+.top { padding-block: 20px; position: relative; z-index: 2; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand-lockup { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  width: 38px; height: 38px; border-radius: var(--r-8); overflow: hidden;
+  background: var(--bg-2); border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--edge-light), inset 0 -1px 0 var(--rim-light), 0 8px 18px -8px var(--amber-bounce);
+}
 .brand-icon img { width: 124%; max-width: none; margin: -12%; }
-.brand-name { font: 800 18px "Mona Sans", sans-serif; font-stretch: 112%; }
+.brand-text { display: grid; gap: 2px; }
+.brand-name { font: 800 18px/1.05 "Mona Sans", sans-serif; font-stretch: 112%; white-space: nowrap; }
+.brand-tag { font: 500 12px/1 Outfit, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.top-status { display: flex; align-items: center; gap: 10px; }
+.status-chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px;
+  border-radius: var(--r-6); background: var(--panel); color: var(--muted);
+  font-size: 13px; font-weight: 500; pointer-events: none;
+  box-shadow: inset 0 1px 2px var(--hair-dark), 0 0 0 1px var(--line);
+}
+.dot-green { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.dot-amber { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-70); }
 
-/* 1 · Hero */
-.hero { min-height: calc(100svh - 78px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(24px, 6vh, 72px) clamp(40px, 8vh, 96px); position: relative; overflow-x: clip; }
-.hero-copy { display: grid; gap: 24px; }
-.mark { position: relative; width: clamp(84px, 9vw, 120px); container-type: inline-size; }
-.mark img { width: 100%; }
+/* 1 · Hero — Desktop App Window + 4 Points of Light around the Mug */
+.hero { padding-block: 16px 36px; position: relative; z-index: 1; overflow-x: clip; }
+.app-frame {
+  position: relative; isolation: isolate;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-16);
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: var(--edge-light), var(--rim-amber), var(--e3);
+}
+.app-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgb(var(--lt-cream) / .045) 0%, rgb(var(--lt-cream) / 0) 42%);
+}
+.app-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-bottom: 20px; margin-bottom: clamp(24px, 3.2vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.app-bar-left { display: flex; align-items: center; gap: 18px; }
+.hero-copy { display: grid; gap: 18px; }
+/* 4-point Crisp Lighting on the Crema Clip Mug Tile */
+.mark {
+  position: relative; isolation: isolate;
+  width: clamp(92px, 10vw, 124px); aspect-ratio: 1; container-type: inline-size;
+  border-radius: var(--r-16); background: var(--bg-2);
+  --key:     inset 0 1px 0 0 rgb(var(--lt-cream) / .24);
+  --rim:     inset 0 -1px 0 0 rgb(var(--lt-warm) / .32);
+  --edge:    0 0 0 1px var(--line);
+  --contact: 0 2px 3px 0 rgb(0 0 0 / .50);
+  --spread:  0 14px 26px -10px rgb(0 0 0 / .60);
+  --glow:    0 20px 44px -14px var(--amber-bounce);
+  box-shadow: var(--key), var(--rim), var(--edge), var(--contact), var(--spread), var(--glow);
+  overflow: visible;
+}
+.mark::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgb(var(--lt-cream) / .14) 0%, rgb(var(--lt-cream) / 0) 52%);
+}
+.mark-clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.mark-clip img { width: 124%; max-width: none; margin: -12%; }
+.hero-wave-shell {
+  margin-top: clamp(28px, 4.5vh, 46px);
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-12);
+  padding: 16px 18px 14px;
+  box-shadow: inset 0 2px 4px var(--hair-dark);
+}
+.hero-wave-shell .river { margin-top: 0; height: clamp(72px, 11vh, 116px); border-radius: var(--r-8); }
+.clip-window {
+  position: absolute; top: 8%; bottom: 8%; left: 36%; width: 28%;
+  border: 2px solid var(--amber); border-left-width: 7px; border-right-width: 7px;
+  border-radius: var(--r-6); background: rgb(232 163 61 / 0.10);
+  pointer-events: none;
+  box-shadow: 0 0 24px -6px var(--amber-60);
+}
 .land .w { display: inline-block; }
 .hot { color: var(--amber); position: relative; }
 .river { position: relative; margin-top: clamp(36px, 7vh, 80px); height: clamp(84px, 14vh, 150px); overflow: hidden; }
@@ -88,16 +180,25 @@ section { padding-block: var(--section); }
 .crema { height: 4px; margin-top: 10px; background: var(--amber); box-shadow: 0 0 16px var(--amber-60); transform-origin: left center; }
 
 /* 2 · Find the moment */
-.find h2 { max-width: 14ch; margin-bottom: clamp(40px, 7vh, 72px); }
-.beats { display: grid; gap: clamp(64px, 11vh, 120px); }
-.beat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.beat-num { font: 800 clamp(56px, 7vw, 104px)/0.9 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); margin-bottom: 14px; }
+.find h2 { max-width: 24ch; margin-bottom: 28px; }
+.beats { display: grid; gap: 28px; }
+.beat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.5vw, 44px); align-items: center; }
+.beat-num { font: 800 32px/1 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); margin-bottom: 8px; }
 .beat-copy h3 { margin-bottom: 12px; }
 .beat-copy p { color: var(--muted); max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); }
 .beat-copy strong { color: var(--cream); font-weight: 600; }
 .beat-steps { display: none; }
 
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-16); padding: clamp(18px, 3vw, 32px); min-width: 0; }
+.panel {
+  position: relative; isolation: isolate;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-16);
+  padding: clamp(18px, 3vw, 32px); min-width: 0;
+  box-shadow: var(--edge-light), var(--rim-amber), var(--e2);
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgb(var(--lt-cream) / .04) 0%, rgb(var(--lt-cream) / 0) 48%);
+}
 .transcript { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.75; color: var(--faint); margin-bottom: 20px; }
 .transcript mark { position: relative; background: none; color: var(--cream); box-shadow: inset 0 -2px 0 var(--amber); }
 .wave { position: relative; overflow: hidden; }
@@ -105,10 +206,21 @@ section { padding-block: var(--section); }
 .moments span { padding: 4px 9px; border: 1px solid var(--amber); border-radius: var(--r-4); color: var(--cream); font-variant-numeric: tabular-nums; }
 
 .cut { display: grid; place-items: center; }
-.phone { position: relative; width: min(290px, 72%); aspect-ratio: 364 / 644; }
+.phone { position: relative; width: min(210px, 68%); aspect-ratio: 364 / 644; }
 .phone > img, .phone > svg { position: absolute; }
 .phone .still { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: var(--r-16); }
 .phone .scene { inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); border-radius: var(--r-16); overflow: hidden; }
+.phone .clip-art { background: var(--bg); }
+.phone .clip-art img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 48%; will-change: transform; }
+.clip-fx { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.clip-prog { position: absolute; left: 10px; right: 10px; top: 10px; height: 3px; background: rgb(240 228 210 / .22); border-radius: 2px; overflow: hidden; }
+.clip-prog i { display: block; height: 100%; width: 100%; background: var(--amber); transform-origin: left center; transform: scaleX(0); }
+.clip-glow { position: absolute; inset: 0; background: radial-gradient(circle at 52% 42%, rgb(232 163 61 / .34), transparent 62%); opacity: 0; mix-blend-mode: screen; }
+.clip-eq { position: absolute; left: 12px; top: 20px; display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.clip-eq i { width: 3px; height: 100%; background: var(--amber); border-radius: 1px; transform-origin: bottom center; transform: scaleY(0.25); opacity: 0.9; }
+.clip-arc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip-arc .shot-ball { fill: var(--amber); filter: drop-shadow(0 0 6px rgb(232 163 61 / .85)); }
+.clip-arc .shot-trail { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-dasharray: 220; stroke-dashoffset: 220; opacity: 0.7; stroke-linecap: round; }
 .phone .frame { inset: 0; width: 100%; height: 100%; }
 .phone .handle { top: 46%; width: 12px; height: 40px; }
 .phone .handle.start { left: 10px; }
@@ -119,7 +231,7 @@ section { padding-block: var(--section); }
 .pick { overflow: clip; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: center; }
 .pick .phone { width: clamp(96px, 14vw, 150px); }
 .pick .caption { font-size: clamp(10px, 1.1vw, 13px); }
-.score { font: 800 clamp(96px, 13vw, 190px)/0.85 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
+.score { font: 800 clamp(56px, 6vw, 84px)/0.9 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
 .score small { font: 400 16px Outfit, sans-serif; color: var(--muted); margin-left: 6px; }
 .why { margin-top: 18px; display: grid; gap: 12px; list-style: none; }
 .why li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 15px; }
@@ -128,204 +240,266 @@ section { padding-block: var(--section); }
 .bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--amber); transform-origin: left center; }
 
 /* 3 · Ship */
-.ship-head { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px); flex-wrap: wrap; margin-bottom: clamp(36px, 7vh, 72px); }
-.ship-count { font: 800 clamp(96px, 14vw, 200px)/0.8 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
-.ship-head h2 { max-width: 12ch; }
-.versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3.5vw, 56px); }
+.ship-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.ship-count { font: 800 clamp(44px, 5vw, 64px)/0.9 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
+.ship-head h2 { max-width: none; }
+.versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
 .version { display: grid; gap: 14px; justify-items: center; text-align: center; }
 .version:nth-child(2) { position: relative; z-index: 1; }
-.version .phone { width: 100%; }
+.version .phone { width: min(220px, 100%); }
 .version .caption { font-size: clamp(11px, 1.8vw, 22px); }
 .version b { font: 800 clamp(18px, 2vw, 26px) "Mona Sans", sans-serif; font-stretch: 112%; }
-.version span { color: var(--muted); font-size: 14px; }
+.version > span { color: var(--muted); font-size: 14px; }
 
 /* 4 · Local first: the amber block */
 .local { background: var(--amber); color: var(--bg); }
-.local h2 { max-width: 13ch; margin-bottom: clamp(36px, 6vh, 64px); }
+.local h2 { max-width: 22ch; margin-bottom: 24px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); list-style: none; }
-.stat b { display: block; font: 800 clamp(56px, 8vw, 120px)/0.9 "Mona Sans", sans-serif; font-stretch: 112%; margin-bottom: 12px; }
+.stat b { display: block; font: 800 clamp(36px, 4.5vw, 56px)/0.95 "Mona Sans", sans-serif; font-stretch: 112%; margin-bottom: 6px; }
 .stat span { font-size: clamp(16px, 1.5vw, 19px); font-weight: 500; }
 .local .note { margin-top: 36px; font-size: 14px; max-width: 60ch; color: var(--panel); }
 
 /* 5 · Download */
 .get { text-align: center; }
-.get h2 { font-size: clamp(56px, 11vw, 170px); margin-bottom: 18px; }
+.get h2 { font-size: clamp(32px, 4.4vw, 56px); margin-bottom: 12px; }
 .get .lede { margin: 0 auto 32px; }
-.soon { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: var(--r-8); background: var(--panel); border: 1px solid var(--line); font-weight: 600; font-size: 18px; }
-.led { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-70); }
+.cta-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.soon {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px;
+  border-radius: var(--r-6); background: var(--panel); color: var(--muted);
+  font-weight: 500; font-size: 16px; pointer-events: none; cursor: default;
+  box-shadow: inset 0 1px 3px var(--hair-dark), 0 0 0 1px var(--line);
+}
+:is(.btn-discord, .btn-tester) {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 46px; padding: 0 22px; border-radius: var(--r-8);
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  box-shadow: var(--key), var(--rim), var(--edge), var(--contact), var(--spread), var(--glow);
+  outline: 2px solid transparent; outline-offset: 6px;
+  transition:
+    box-shadow var(--dur-light) var(--ease-light), background-color var(--dur-light) var(--ease-light),
+    transform 80ms var(--ease-light), outline-color var(--dur-light) var(--ease-light),
+    outline-offset var(--dur-light) var(--ease-light);
+}
+:is(.btn-discord, .btn-tester)::before, :is(.btn-discord, .btn-tester)::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  transition: opacity var(--dur-light) var(--ease-light);
+}
+:is(.btn-discord, .btn-tester)::before {
+  background: linear-gradient(180deg, rgb(var(--lt-cream) / var(--fill-a, 0)) 0%, rgb(var(--lt-cream) / 0) 55%);
+  opacity: var(--fill-o, 0);
+}
+:is(.btn-discord, .btn-tester)::after {
+  background: linear-gradient(180deg, rgb(0 0 0 / var(--shade, .2)) 0%, rgb(0 0 0 / 0) 60%);
+  opacity: 0;
+}
+:is(.btn-discord, .btn-tester):active { transform: translateY(1px); }
+:is(.btn-discord, .btn-tester):active::before { opacity: 0; }
+:is(.btn-discord, .btn-tester):active::after { opacity: 1; }
+
+/* Amber primary (lights.css .btn-amber) */
+.btn-discord {
+  background: var(--amber); color: var(--bg-2);
+  --key:     inset 0 1px 0 0 rgb(255 248 232 / .55);
+  --rim:     inset 0 -1px 0 0 rgb(90 48 6 / .48);
+  --edge:    0 0 0 1px rgb(20 10 4 / .80);
+  --contact: 0 1px 1px 0 rgb(0 0 0 / .45);
+  --spread:  0 6px 12px -6px rgb(0 0 0 / .60);
+  --glow:    0 10px 24px -10px rgb(var(--lt-warm) / .55);
+  --fill-a: .22; --fill-o: .75; --shade: .18;
+}
+.btn-discord:hover {
+  --key: inset 0 1px 0 0 rgb(255 248 232 / .82);
+  --glow: 0 12px 28px -10px rgb(var(--lt-warm) / .78);
+  --fill-a: .28; --fill-o: 1;
+}
+.btn-discord:active {
+  --key: inset 0 1px 1px 0 rgb(40 20 4 / .55);
+  --rim: inset 0 -1px 0 0 rgb(255 244 216 / .40);
+  --contact: var(--off-out);
+  --spread: 0 1px 2px -1px rgb(0 0 0 / .50);
+  --glow: 0 2px 8px -4px rgb(var(--lt-warm) / .40);
+}
+.btn-discord:focus-visible { outline-color: var(--cream); outline-offset: 3px; }
+
+/* Tonal secondary (lights.css .btn-ghost) */
+.btn-tester {
+  background: var(--fill); color: var(--cream);
+  --key:     inset 0 1px 0 0 rgb(var(--lt-cream) / .10);
+  --rim:     inset 0 -1px 0 0 rgb(var(--lt-warm) / .14);
+  --edge:    0 0 0 1px var(--line);
+  --contact: 0 1px 1px 0 rgb(0 0 0 / .40);
+  --spread:  0 5px 10px -6px rgb(0 0 0 / .55);
+  --glow:    var(--off-out);
+  --fill-a: .05; --fill-o: .7; --shade: .22;
+}
+.btn-tester:hover {
+  --key: inset 0 1px 0 0 rgb(var(--lt-cream) / .20);
+  --rim: inset 0 -1px 0 0 rgb(var(--lt-warm) / .26);
+  --edge: 0 0 0 1px var(--amber-60);
+  --fill-a: .08; --fill-o: 1;
+}
+.btn-tester:active {
+  --key: inset 0 1px 1px 0 rgb(0 0 0 / .50);
+  --rim: inset 0 -1px 0 0 rgb(var(--lt-warm) / .30);
+  --contact: var(--off-out);
+  --spread: 0 1px 2px -1px rgb(0 0 0 / .50);
+}
+.btn-tester:focus-visible { outline-color: var(--amber); outline-offset: 3px; }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: var(--r-8); }
+.led { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-70); }
 footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 767px) {
   .beat, .stats { grid-template-columns: minmax(0, 1fr); }
   .versions { gap: 10px; }
-  .version span { display: none; }
+  .version > span { display: none; }
   .pick { grid-template-columns: minmax(0, 1fr); }
   .pick .phone { justify-self: start; }
 }
 
-/* ===== Motion ===================================================================== */
+/* ===== Kinetic Night Roast Motion (restored animations + tight vertical height) ===== */
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero: words land, the stream slides past, a playhead sweeps, the icon steams. */
-  @keyframes land { from { opacity: 0; transform: translateY(0.45em) rotate(3deg); } to { opacity: 1; transform: none; } }
+  @keyframes land { from { opacity: 0; transform: translateY(0.42em) rotate(2.5deg); } to { opacity: 1; transform: none; } }
   @keyframes drift { to { transform: translateX(-50%); } }
   @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(100%); } }
-  html.motion .land .w { animation: land 0.9s var(--ease) both; animation-delay: calc(0.15s + var(--i) * 0.07s); }
-  html.motion .lede.land-late { animation: land 0.9s var(--ease) 0.7s both; }
-  html.motion .hero { --t: 0; }
-  html.motion .hero-copy { transform: translateY(calc(var(--t) * -90px)); opacity: calc(1 - var(--t) * 0.7); }
-  html.motion .river { transform: translateX(calc(var(--t) * -12%)); }
-  html.motion .river-track { animation: drift 60s linear infinite; }
-  html.motion .sweep { display: block; position: absolute; inset: 0; animation: sweep 7s linear infinite; pointer-events: none; }
-  html.motion .sweep::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--cream); box-shadow: 0 0 14px var(--cream-70); }
-  html.motion .crema { transform: scaleX(var(--p, 0)); }
-
-  /* Kinetic type: scroll pulls the headline apart word by word; scrolling back snaps it together.
-     Uses the translate/rotate properties so it stacks on top of the landing animation. */
-  html.motion .land .w { --s: calc(var(--t) * 2.2); --dir: calc(var(--i) - 3); translate: calc(var(--dir) * var(--s) * 34px) calc(var(--s) * (var(--i) * 9px - 30px)); rotate: calc(var(--dir) * var(--s) * 5deg); }
   @keyframes flash { 0%, 100% { opacity: 0; transform: scale(0.7); } 35% { opacity: 1; transform: scale(1.25); } }
-  html.motion .hot::after { content: ""; position: absolute; inset: -0.1em -0.2em; border-radius: var(--r-8); background: var(--amber-35); filter: blur(10px); opacity: 0; animation: flash 1.1s var(--ease) 0.75s both; pointer-events: none; }
-
-  /* Parallax: copy, mug and stream move at three speeds; a fine pointer tilts the panels. */
-  html.motion .mark { translate: calc(var(--mx, 0) * 10px) calc(var(--t) * 60px + var(--my, 0) * 8px); }
-  html.motion .river { translate: 0 calc(var(--t) * -40px); }
-  html.motion .panel { transform: perspective(1100px) rotateY(calc(var(--mx, 0) * 4deg)) rotateX(calc(var(--my, 0) * -3deg)); }
-  html.motion .hero:not(.inview) :is(.river-track, .sweep, .steam, .steam-wisp, .steam-sway) { animation-play-state: paused; }
-
-  /* Steam: the app's mug steam (web/components/mug-steam.css), ported from the coming-soon page. */
-  .steam { position: absolute; left: 45.8%; top: 44%; width: 0; height: 0; font-size: calc(1cqw * 0.645); pointer-events: none; animation: steam-wind 23s ease-in-out infinite alternate; }
-  .steam-wisp { position: absolute; left: calc(var(--x, 0em) - 14em); top: -32em; width: 28em; height: 32em; opacity: 0; transform-origin: 50% 100%; animation: steam-rise var(--dur, 6.5s) var(--delay, 0s) infinite cubic-bezier(.35, .1, .55, 1); }
-  .steam-sway { position: absolute; inset: 0; transform-origin: 50% 100%; background: center bottom / 100% 100% no-repeat; animation: steam-sway var(--sway, 5.3s) var(--sdelay, 0s) infinite alternate ease-in-out; }
-  .steam-wisp:nth-child(1) { --x: -3em; --dur: 6.4s; --delay: -2.2s; --sway: 4.9s; --sdelay: -1.1s; --peak: .21; }
-  .steam-wisp:nth-child(1) .steam-sway { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjMwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9IjAiLz4KPHN0b3Agb2Zmc2V0PSIuMDMiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjYiLz4KPHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjkiLz4KPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIxIi8+CjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9Ii41Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxmaWx0ZXIgaWQ9ImYiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTQwIiB5PSItMzAiIHdpZHRoPSIyODAiIGhlaWdodD0iMzYwIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTQgMC4wMjIiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjMiIHJlc3VsdD0ibiIvPgo8ZmVEaXNwbGFjZW1lbnRNYXAgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0ibiIgc2NhbGU9IjQwIiB4Q2hhbm5lbFNlbGVjdG9yPSJSIiB5Q2hhbm5lbFNlbGVjdG9yPSJHIiByZXN1bHQ9ImQiLz4KPGZlR2F1c3NpYW5CbHVyIGluPSJkIiBzdGREZXZpYXRpb249IjUiIHJlc3VsdD0iYiIvPgo8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTggMC4wMDgiIG51bU9jdGF2ZXM9IjQiIHNlZWQ9IjgiIHJlc3VsdD0idCIvPgo8ZmVDb2xvck1hdHJpeCBpbj0idCIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAwIDAgIDIuNiAwIDAgMCAtMC41NSIgcmVzdWx0PSJtIi8+CjxmZUNvbXBvc2l0ZSBpbj0iYiIgaW4yPSJtIiBvcGVyYXRvcj0iaW4iLz4KPC9maWx0ZXI+CjwvZGVmcz4KPGcgZmlsdGVyPSJ1cmwoI2YpIiBmaWxsPSJ1cmwoI2cpIj4KPHBhdGggZD0iTTk0LjAsMjk2LjAgTDkzLjgsMjg5LjAgTDkzLjMsMjgyLjAgTDkyLjgsMjc1LjAgTDkyLjEsMjY4LjAgTDkxLjQsMjYxLjAgTDkwLjYsMjU0LjAgTDg5LjgsMjQ3LjAgTDg5LjAsMjQwLjAgTDg4LjEsMjMzLjAgTDg3LjIsMjI2LjAgTDg2LjMsMjE5LjAgTDg1LjUsMjEyLjAgTDg0LjYsMjA1LjAgTDgzLjgsMTk4LjAgTDgzLjAsMTkxLjAgTDgyLjIsMTg0LjAgTDgxLjMsMTc3LjAgTDgwLjUsMTcwLjAgTDc5LjYsMTYzLjAgTDc4LjcsMTU2LjAgTDc3LjcsMTQ5LjAgTDc2LjYsMTQyLjAgTDc1LjQsMTM1LjAgTDc0LjAsMTI4LjAgTDcyLjUsMTIxLjAgTDcwLjksMTE0LjAgTDY5LjAsMTA3LjAgTDY3LjAsMTAwLjAgTDY0LjgsOTMuMCBMNjIuMyw4Ni4wIEw1OS43LDc5LjAgTDU2LjksNzIuMCBMNTMuOSw2NS4wIEw1MC43LDU4LjAgTDQ3LjUsNTEuMCBMNDQuMSw0NC4wIEw0MC43LDM3LjAgTDM3LjMsMzAuMCBMMzMuOSwyMy4wIEwzMC42LDE2LjAgTDExOC42LDE2LjAgTDExOS44LDIzLjAgTDEyMS4xLDMwLjAgTDEyMi40LDM3LjAgTDEyMy43LDQ0LjAgTDEyNS4wLDUxLjAgTDEyNi4yLDU4LjAgTDEyNy40LDY1LjAgTDEyOC4zLDcyLjAgTDEyOS4xLDc5LjAgTDEyOS44LDg2LjAgTDEzMC4zLDkzLjAgTDEzMC41LDEwMC4wIEwxMzAuNiwxMDcuMCBMMTMwLjYsMTE0LjAgTDEzMC4zLDEyMS4wIEwxMjkuOSwxMjguMCBMMTI5LjQsMTM1LjAgTDEyOC44LDE0Mi4wIEwxMjguMSwxNDkuMCBMMTI3LjMsMTU2LjAgTDEyNi40LDE2My4wIEwxMjUuNSwxNzAuMCBMMTI0LjcsMTc3LjAgTDEyMy44LDE4NC4wIEwxMjIuOSwxOTEuMCBMMTIyLjEsMTk4LjAgTDEyMS4zLDIwNS4wIEwxMjAuNiwyMTIuMCBMMTE5LjksMjE5LjAgTDExOS4yLDIyNi4wIEwxMTguNiwyMzMuMCBMMTE4LjAsMjQwLjAgTDExNy41LDI0Ny4wIEwxMTcuMCwyNTQuMCBMMTE2LjUsMjYxLjAgTDExNi4wLDI2OC4wIEwxMTUuNSwyNzUuMCBMMTE0LjksMjgyLjAgTDExNC40LDI4OS4wIEwxMTQuMCwyOTYuMFoiLz4KPHBhdGggZD0iTTkxLjUsMjk2LjAgTDkxLjIsMjg5LjAgTDkxLjAsMjgyLjAgTDkwLjksMjc1LjAgTDkwLjksMjY4LjAgTDkwLjksMjYxLjAgTDkxLjEsMjU0LjAgTDkxLjUsMjQ3LjAgTDkxLjksMjQwLjAgTDkyLjUsMjMzLjAgTDkzLjIsMjI2LjAgTDk0LjEsMjE5LjAgTDk1LjAsMjEyLjAgTDk2LjEsMjA1LjAgTDk3LjIsMTk4LjAgTDk4LjMsMTkxLjAgTDk5LjUsMTg0LjAgTDEwMC43LDE3Ny4wIEwxMDEuOCwxNzAuMCBMMTAyLjksMTYzLjAgTDEwMy45LDE1Ni4wIEwxMDQuNywxNDkuMCBMMTA1LjUsMTQyLjAgTDEwNi4xLDEzNS4wIEwxMDYuNSwxMjguMCBMMTA2LjcsMTIxLjAgTDEwNi43LDExNC4wIEwxMDYuNSwxMDcuMCBMMTA2LjAsMTAwLjAgTDEwNS40LDkzLjAgTDEwNC41LDg2LjAgTDEwMy40LDc5LjAgTDEwMi4yLDcyLjAgTDEwMC43LDY1LjAgTDk5LjIsNTguMCBMOTcuNSw1MS4wIEw5NS43LDQ0LjAgTDkzLjgsMzcuMCBMOTIuMCwzMC4wIEw5MC4xLDIzLjAgTDg4LjIsMTYuMCBMMTE5LjAsMTYuMCBMMTIwLjIsMjMuMCBMMTIxLjUsMzAuMCBMMTIyLjcsMzcuMCBMMTIzLjksNDQuMCBMMTI1LjEsNTEuMCBMMTI2LjEsNTguMCBMMTI3LjEsNjUuMCBMMTI3LjksNzIuMCBMMTI4LjUsNzkuMCBMMTI5LjAsODYuMCBMMTI5LjMsOTMuMCBMMTI5LjMsMTAwLjAgTDEyOS4yLDEwNy4wIEwxMjguOCwxMTQuMCBMMTI4LjIsMTIxLjAgTDEyNy40LDEyOC4wIEwxMjYuNSwxMzUuMCBMMTI1LjMsMTQyLjAgTDEyNC4wLDE0OS4wIEwxMjIuNiwxNTYuMCBMMTIxLjEsMTYzLjAgTDExOS41LDE3MC4wIEwxMTcuOCwxNzcuMCBMMTE2LjEsMTg0LjAgTDExNC40LDE5MS4wIEwxMTIuOCwxOTguMCBMMTExLjIsMjA1LjAgTDEwOS42LDIxMi4wIEwxMDguMiwyMTkuMCBMMTA2LjksMjI2LjAgTDEwNS43LDIzMy4wIEwxMDQuNywyNDAuMCBMMTAzLjgsMjQ3LjAgTDEwMy4xLDI1NC4wIEwxMDIuNSwyNjEuMCBMMTAyLjAsMjY4LjAgTDEwMS43LDI3NS4wIEwxMDEuNSwyODIuMCBMMTAxLjUsMjg5LjAgTDEwMS41LDI5Ni4wWiIgb3BhY2l0eT0iLjciLz4KPC9nPgo8L3N2Zz4="); }
-  .steam-wisp:nth-child(2) { --x: 1.5em; --dur: 7.9s; --delay: -5.1s; --sway: 6.1s; --sdelay: -3.4s; --peak: .18; }
-  .steam-wisp:nth-child(2) .steam-sway { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjMwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9IjAiLz4KPHN0b3Agb2Zmc2V0PSIuMDMiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjYiLz4KPHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjkiLz4KPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIxIi8+CjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9Ii41Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxmaWx0ZXIgaWQ9ImYiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTQwIiB5PSItMzAiIHdpZHRoPSIyODAiIGhlaWdodD0iMzYwIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTYgMC4wMjAiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjgiIHJlc3VsdD0ibiIvPgo8ZmVEaXNwbGFjZW1lbnRNYXAgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0ibiIgc2NhbGU9IjM2IiB4Q2hhbm5lbFNlbGVjdG9yPSJSIiB5Q2hhbm5lbFNlbGVjdG9yPSJHIiByZXN1bHQ9ImQiLz4KPGZlR2F1c3NpYW5CbHVyIGluPSJkIiBzdGREZXZpYXRpb249IjQuNSIgcmVzdWx0PSJiIi8+CjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjAxOCAwLjAwOCIgbnVtT2N0YXZlcz0iNCIgc2VlZD0iMTMiIHJlc3VsdD0idCIvPgo8ZmVDb2xvck1hdHJpeCBpbj0idCIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAwIDAgIDIuNiAwIDAgMCAtMC41NSIgcmVzdWx0PSJtIi8+CjxmZUNvbXBvc2l0ZSBpbj0iYiIgaW4yPSJtIiBvcGVyYXRvcj0iaW4iLz4KPC9maWx0ZXI+CjwvZGVmcz4KPGcgZmlsdGVyPSJ1cmwoI2YpIiBmaWxsPSJ1cmwoI2cpIj4KPHBhdGggZD0iTTg4LjMsMjk2LjAgTDg3LjIsMjg5LjAgTDg2LjAsMjgyLjAgTDg0LjgsMjc1LjAgTDgzLjQsMjY4LjAgTDgyLjEsMjYxLjAgTDgwLjgsMjU0LjAgTDc5LjUsMjQ3LjAgTDc4LjIsMjQwLjAgTDc3LjEsMjMzLjAgTDc2LjAsMjI2LjAgTDc1LjEsMjE5LjAgTDc0LjQsMjEyLjAgTDczLjgsMjA1LjAgTDczLjQsMTk4LjAgTDczLjIsMTkxLjAgTDczLjIsMTg0LjAgTDczLjUsMTc3LjAgTDczLjksMTcwLjAgTDc0LjQsMTYzLjAgTDc1LjIsMTU2LjAgTDc2LjEsMTQ5LjAgTDc3LjIsMTQyLjAgTDc4LjMsMTM1LjAgTDc5LjUsMTI4LjAgTDgwLjcsMTIxLjAgTDgyLjAsMTE0LjAgTDgzLjIsMTA3LjAgTDg0LjMsMTAwLjAgTDg1LjQsOTMuMCBMODYuMyw4Ni4wIEw4Ny4wLDc5LjAgTDg3LjUsNzIuMCBMODcuOCw2NS4wIEw4Ny44LDU4LjAgTDg3LjYsNTEuMCBMODcuMiw0NC4wIEw4Ni40LDM3LjAgTDg1LjQsMzAuMCBMODQuMSwyMy4wIEw4Mi42LDE2LjAgTDE2Mi42LDE2LjAgTDE2Mi4xLDIzLjAgTDE2MS40LDMwLjAgTDE2MC41LDM3LjAgTDE1OS4zLDQ0LjAgTDE1Ny44LDUxLjAgTDE1Ni4xLDU4LjAgTDE1NC4xLDY1LjAgTDE1MS45LDcyLjAgTDE0OS41LDc5LjAgTDE0Ni45LDg2LjAgTDE0NC4yLDkzLjAgTDE0MS4zLDEwMC4wIEwxMzguNCwxMDcuMCBMMTM1LjMsMTE0LjAgTDEzMi4zLDEyMS4wIEwxMjkuMywxMjguMCBMMTI2LjMsMTM1LjAgTDEyMy41LDE0Mi4wIEwxMjAuNywxNDkuMCBMMTE4LjEsMTU2LjAgTDExNS43LDE2My4wIEwxMTMuNCwxNzAuMCBMMTExLjQsMTc3LjAgTDEwOS42LDE4NC4wIEwxMDguMCwxOTEuMCBMMTA2LjcsMTk4LjAgTDEwNS41LDIwNS4wIEwxMDQuNiwyMTIuMCBMMTAzLjksMjE5LjAgTDEwMy40LDIyNi4wIEwxMDMuMCwyMzMuMCBMMTAyLjgsMjQwLjAgTDEwMi43LDI0Ny4wIEwxMDIuNywyNTQuMCBMMTAyLjksMjYxLjAgTDEwMy4wLDI2OC4wIEwxMDMuMywyNzUuMCBMMTAzLjYsMjgyLjAgTDEwMy45LDI4OS4wIEwxMDQuMywyOTYuMFoiLz4KPHBhdGggZD0iTTk0LjMsMjk2LjAgTDk0LjAsMjg5LjAgTDkzLjcsMjgyLjAgTDkzLjMsMjc1LjAgTDkzLjAsMjY4LjAgTDkyLjcsMjYxLjAgTDkyLjQsMjU0LjAgTDkyLjEsMjQ3LjAgTDkxLjksMjQwLjAgTDkxLjcsMjMzLjAgTDkxLjcsMjI2LjAgTDkxLjcsMjE5LjAgTDkxLjgsMjEyLjAgTDkyLjAsMjA1LjAgTDkyLjQsMTk4LjAgTDkyLjgsMTkxLjAgTDkzLjQsMTg0LjAgTDk0LjEsMTc3LjAgTDk1LjAsMTcwLjAgTDk1LjksMTYzLjAgTDk3LjAsMTU2LjAgTDk4LjEsMTQ5LjAgTDk5LjIsMTQyLjAgTDEwMC41LDEzNS4wIEwxMDEuNywxMjguMCBMMTAyLjksMTIxLjAgTDEwNC4wLDExNC4wIEwxMDUuMSwxMDcuMCBMMTA2LjEsMTAwLjAgTDEwNy4wLDkzLjAgTDEwNy42LDg2LjAgTDEwOC4xLDc5LjAgTDEwOC40LDcyLjAgTDEwOC41LDY1LjAgTDEwOC4yLDU4LjAgTDEwNy44LDUxLjAgTDEwNy4wLDQ0LjAgTDEwNi4wLDM3LjAgTDEwNC43LDMwLjAgTDEwMy4xLDIzLjAgTDEwMS4zLDE2LjAgTDEyOS4zLDE2LjAgTDEzMC41LDIzLjAgTDEzMS41LDMwLjAgTDEzMi4xLDM3LjAgTDEzMi41LDQ0LjAgTDEzMi43LDUxLjAgTDEzMi42LDU4LjAgTDEzMi4yLDY1LjAgTDEzMS41LDcyLjAgTDEzMC43LDc5LjAgTDEyOS42LDg2LjAgTDEyOC4zLDkzLjAgTDEyNi45LDEwMC4wIEwxMjUuNCwxMDcuMCBMMTIzLjcsMTE0LjAgTDEyMi4wLDEyMS4wIEwxMjAuMiwxMjguMCBMMTE4LjUsMTM1LjAgTDExNi43LDE0Mi4wIEwxMTUuMCwxNDkuMCBMMTEzLjQsMTU2LjAgTDExMS44LDE2My4wIEwxMTAuNCwxNzAuMCBMMTA5LjAsMTc3LjAgTDEwNy44LDE4NC4wIEwxMDYuNywxOTEuMCBMMTA1LjgsMTk4LjAgTDEwNC45LDIwNS4wIEwxMDQuMiwyMTIuMCBMMTAzLjcsMjE5LjAgTDEwMy4yLDIyNi4wIEwxMDIuOCwyMzMuMCBMMTAyLjYsMjQwLjAgTDEwMi40LDI0Ny4wIEwxMDIuMiwyNTQuMCBMMTAyLjIsMjYxLjAgTDEwMi4xLDI2OC4wIEwxMDIuMSwyNzUuMCBMMTAyLjIsMjgyLjAgTDEwMi4yLDI4OS4wIEwxMDIuMywyOTYuMFoiIG9wYWNpdHk9Ii43Ii8+CjwvZz4KPC9zdmc+"); }
-  .steam-wisp:nth-child(3) { --x: 5em; --dur: 5.6s; --delay: -0.6s; --sway: 5.5s; --sdelay: -2.0s; --peak: .16; }
-  .steam-wisp:nth-child(3) .steam-sway { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMzAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjMwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjAiIHkyPSIwIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9IjAiLz4KPHN0b3Agb2Zmc2V0PSIuMDMiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjYiLz4KPHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNGMEU0RDIiIHN0b3Atb3BhY2l0eT0iLjkiLz4KPHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIxIi8+CjxzdG9wIG9mZnNldD0iLjc4IiBzdG9wLWNvbG9yPSIjRjBFNEQyIiBzdG9wLW9wYWNpdHk9Ii41Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0YwRTREMiIgc3RvcC1vcGFjaXR5PSIwIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxmaWx0ZXIgaWQ9ImYiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTQwIiB5PSItMzAiIHdpZHRoPSIyODAiIGhlaWdodD0iMzYwIiBjb2xvci1pbnRlcnBvbGF0aW9uLWZpbHRlcnM9InNSR0IiPgo8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTIgMC4wMjQiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjIxIiByZXN1bHQ9Im4iLz4KPGZlRGlzcGxhY2VtZW50TWFwIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9Im4iIHNjYWxlPSI0NCIgeENoYW5uZWxTZWxlY3Rvcj0iUiIgeUNoYW5uZWxTZWxlY3Rvcj0iRyIgcmVzdWx0PSJkIi8+CjxmZUdhdXNzaWFuQmx1ciBpbj0iZCIgc3RkRGV2aWF0aW9uPSI1LjUiIHJlc3VsdD0iYiIvPgo8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTggMC4wMDgiIG51bU9jdGF2ZXM9IjQiIHNlZWQ9IjI2IiByZXN1bHQ9InQiLz4KPGZlQ29sb3JNYXRyaXggaW49InQiIHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAyLjYgMCAwIDAgLTAuNTUiIHJlc3VsdD0ibSIvPgo8ZmVDb21wb3NpdGUgaW49ImIiIGluMj0ibSIgb3BlcmF0b3I9ImluIi8+CjwvZmlsdGVyPgo8L2RlZnM+CjxnIGZpbHRlcj0idXJsKCNmKSIgZmlsbD0idXJsKCNnKSI+CjxwYXRoIGQ9Ik05MC42LDI5Ni4wIEw5MC41LDI4OS4wIEw5MC4zLDI4Mi4wIEw5MC4wLDI3NS4wIEw4OS44LDI2OC4wIEw4OS41LDI2MS4wIEw4OS4zLDI1NC4wIEw4OS4xLDI0Ny4wIEw4OC45LDI0MC4wIEw4OC43LDIzMy4wIEw4OC41LDIyNi4wIEw4OC4zLDIxOS4wIEw4OC4xLDIxMi4wIEw4Ny45LDIwNS4wIEw4Ny42LDE5OC4wIEw4Ny4zLDE5MS4wIEw4Ni45LDE4NC4wIEw4Ni40LDE3Ny4wIEw4NS43LDE3MC4wIEw4NS4wLDE2My4wIEw4NC4wLDE1Ni4wIEw4Mi45LDE0OS4wIEw4MS42LDE0Mi4wIEw4MC4xLDEzNS4wIEw3OC4zLDEyOC4wIEw3Ni40LDEyMS4wIEw3NC4zLDExNC4wIEw3MS45LDEwNy4wIEw2OS4zLDEwMC4wIEw2Ni42LDkzLjAgTDYzLjcsODYuMCBMNjAuNiw3OS4wIEw1Ny41LDcyLjAgTDU0LjIsNjUuMCBMNTAuOSw1OC4wIEw0Ny43LDUxLjAgTDQ0LjQsNDQuMCBMNDEuMiwzNy4wIEwzOC4xLDMwLjAgTDM1LjEsMjMuMCBMMzIuMywxNi4wIEwxMjQuMywxNi4wIEwxMjQuOSwyMy4wIEwxMjUuNywzMC4wIEwxMjYuNywzNy4wIEwxMjcuNyw0NC4wIEwxMjguOSw1MS4wIEwxMzAuMSw1OC4wIEwxMzEuMyw2NS4wIEwxMzIuNCw3Mi4wIEwxMzMuNSw3OS4wIEwxMzQuNSw4Ni4wIEwxMzUuNCw5My4wIEwxMzYuMiwxMDAuMCBMMTM2LjcsMTA3LjAgTDEzNy4xLDExNC4wIEwxMzcuMywxMjEuMCBMMTM3LjMsMTI4LjAgTDEzNy4xLDEzNS4wIEwxMzYuNywxNDIuMCBMMTM2LjIsMTQ5LjAgTDEzNS40LDE1Ni4wIEwxMzQuNiwxNjMuMCBMMTMzLjUsMTcwLjAgTDEzMi40LDE3Ny4wIEwxMzEuMiwxODQuMCBMMTI5LjksMTkxLjAgTDEyOC41LDE5OC4wIEwxMjcuMSwyMDUuMCBMMTI1LjcsMjEyLjAgTDEyNC4zLDIxOS4wIEwxMjIuOSwyMjYuMCBMMTIxLjUsMjMzLjAgTDEyMC4yLDI0MC4wIEwxMTkuMCwyNDcuMCBMMTE3LjgsMjU0LjAgTDExNi43LDI2MS4wIEwxMTUuNywyNjguMCBMMTE0LjgsMjc1LjAgTDExMy45LDI4Mi4wIEwxMTMuMiwyODkuMCBMMTEyLjYsMjk2LjBaIi8+CjxwYXRoIGQ9Ik05Mi45LDI5Ni4wIEw5Mi4zLDI4OS4wIEw5MS42LDI4Mi4wIEw5MC44LDI3NS4wIEw5MC4wLDI2OC4wIEw4OS4xLDI2MS4wIEw4OC4yLDI1NC4wIEw4Ny40LDI0Ny4wIEw4Ni41LDI0MC4wIEw4NS43LDIzMy4wIEw4NC45LDIyNi4wIEw4NC4yLDIxOS4wIEw4My41LDIxMi4wIEw4My4wLDIwNS4wIEw4Mi42LDE5OC4wIEw4Mi4zLDE5MS4wIEw4Mi4yLDE4NC4wIEw4Mi4yLDE3Ny4wIEw4Mi4zLDE3MC4wIEw4Mi42LDE2My4wIEw4My4wLDE1Ni4wIEw4My41LDE0OS4wIEw4NC4yLDE0Mi4wIEw4NS4wLDEzNS4wIEw4NS45LDEyOC4wIEw4Ni45LDEyMS4wIEw4Ny45LDExNC4wIEw4OC45LDEwNy4wIEw5MC4wLDEwMC4wIEw5MS4xLDkzLjAgTDkyLjEsODYuMCBMOTMuMSw3OS4wIEw5NC4wLDcyLjAgTDk0LjgsNjUuMCBMOTUuNSw1OC4wIEw5Ni4wLDUxLjAgTDk2LjUsNDQuMCBMOTYuNywzNy4wIEw5Ni45LDMwLjAgTDk2LjksMjMuMCBMOTYuOCwxNi4wIEwxMjkuMCwxNi4wIEwxMjguNCwyMy4wIEwxMjcuOCwzMC4wIEwxMjcuMCwzNy4wIEwxMjYuMCw0NC4wIEwxMjUuMCw1MS4wIEwxMjMuOCw1OC4wIEwxMjIuNCw2NS4wIEwxMjEuMCw3Mi4wIEwxMTkuNSw3OS4wIEwxMTcuOSw4Ni4wIEwxMTYuMyw5My4wIEwxMTQuNiwxMDAuMCBMMTEyLjksMTA3LjAgTDExMS4zLDExNC4wIEwxMDkuNywxMjEuMCBMMTA4LjEsMTI4LjAgTDEwNi42LDEzNS4wIEwxMDUuMywxNDIuMCBMMTA0LjAsMTQ5LjAgTDEwMi45LDE1Ni4wIEwxMDEuOSwxNjMuMCBMMTAxLjEsMTcwLjAgTDEwMC40LDE3Ny4wIEw5OS45LDE4NC4wIEw5OS41LDE5MS4wIEw5OS4zLDE5OC4wIEw5OS4yLDIwNS4wIEw5OS4yLDIxMi4wIEw5OS40LDIxOS4wIEw5OS42LDIyNi4wIEw5OS45LDIzMy4wIEwxMDAuMywyNDAuMCBMMTAwLjgsMjQ3LjAgTDEwMS4yLDI1NC4wIEwxMDEuNywyNjEuMCBMMTAyLjIsMjY4LjAgTDEwMi42LDI3NS4wIEwxMDMuMSwyODIuMCBMMTAzLjUsMjg5LjAgTDEwMy45LDI5Ni4wWiIgb3BhY2l0eT0iLjciLz4KPC9nPgo8L3N2Zz4="); }
-  @keyframes steam-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.5, .55); } 10% { opacity: calc(var(--peak) * .55); } 32% { opacity: var(--peak); } 100% { opacity: 0; transform: translate3d(0, -16em, 0) scale(1.25, 1.2); } }
-  @keyframes steam-sway { from { transform: translate3d(-2.2em, 0, 0) rotate(-3.5deg); } to { transform: translate3d(2.6em, 0, 0) rotate(4deg); } }
-  @keyframes steam-wind { from { transform: translate3d(-1.2em, 0, 0); } to { transform: translate3d(1.6em, 0, 0); } }
-
-  /* Find the moment: each beat gets --t (0 to 1) from scroll, so it plays forward and rewinds. */
-  html.motion .beat { --t: 0; --o: 1; }
-  html.motion .beat-copy { transform: translateY(calc((1 - min(1, var(--t) * 4)) * 30px)); opacity: calc(0.25 + min(1, var(--t) * 4) * 0.75); }
-
-  html.motion .transcript { transform: translateY(calc((1 - var(--t)) * 26px)); }
-  html.motion .transcript mark { box-shadow: none; --k: clamp(0, calc((var(--t) - var(--at)) * 6), 1); opacity: calc(0.3 + var(--k) * 0.7); }
-  html.motion .transcript mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--amber); transform: scaleX(var(--k)); transform-origin: left center; }
-  html.motion .transcript mark:nth-of-type(1) { --at: 0.08; }
-  html.motion .transcript mark:nth-of-type(2) { --at: 0.26; }
-  html.motion .transcript mark:nth-of-type(3) { --at: 0.44; }
-  html.motion .wave .sweep { display: block; position: absolute; inset: 0; animation: none; transform: translateX(calc(var(--t) * 100%)); }
-  html.motion .moments span { --k: clamp(0, calc((var(--t) - var(--at)) * 8), 1); opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 16px)) scale(calc(0.85 + var(--k) * 0.15)); }
-  html.motion .moments span:nth-child(1) { --at: 0.6; }
-  html.motion .moments span:nth-child(2) { --at: 0.68; }
-  html.motion .moments span:nth-child(3) { --at: 0.76; }
-
-  html.motion .cut .phone { --k: clamp(0, calc(var(--t) * 2.2), 1); transform: translate(calc((1 - var(--k)) * -55%), calc((1 - var(--k)) * 35%)) scale(calc(0.3 + var(--k) * 0.7)) rotate(calc((1 - var(--k)) * -8deg)); opacity: calc(0.15 + var(--k) * 0.85); }
-  html.motion .cut .handle { --h: clamp(0, calc((var(--t) - 0.45) * 3), 1); }
-  html.motion .cut .handle.start { transform: translateX(calc((1 - var(--h)) * -34px)); }
-  html.motion .cut .handle.end { transform: translateX(calc((1 - var(--h)) * 34px)); }
-  html.motion .scene .sun { transform: translateY(calc(var(--t) * 46px)); }
-  html.motion .scene .far { transform: translateY(calc(var(--t) * 20px)); }
-
-  /* The clip itself plays (while in view): a full-court shot arcs in and swishes, the camera
-     bumps, caption words pop. 5 s loop. */
-  @keyframes shot {
-    0%, 14% { transform: translate(0, 0); opacity: 1; }
-    30% { transform: translate(52px, -150px); }
-    46% { transform: translate(120px, -196px); }
-    62% { transform: translate(178px, -150px); }
-    74% { transform: translate(199px, -96px); }
-    82% { transform: translate(199px, -66px); }
-    90% { transform: translate(206px, 92px); opacity: 1; }
-    94%, 99% { transform: translate(206px, 92px); opacity: 0; }
-    100% { transform: translate(0, 0); opacity: 0; }
+  /* 2-second motion -> crisp freeze-frame hold (replays cleanly when scrolled back into view) */
+  @keyframes clip-hoops {
+    0%   { transform: scale(1.03) translate3d(-3%, 4%, 0) rotate(-1deg); }
+    45%  { transform: scale(1.13) translate3d(-1%, -3%, 0) rotate(0.4deg); }
+    72%  { transform: scale(1.19) translate3d(2%, -4%, 0) rotate(1deg); }
+    82%, 100% { transform: scale(1.16) translate3d(1.5%, -3%, 0) rotate(0deg); }
   }
-  @keyframes jump { 0%, 8%, 30%, 100% { transform: none; } 16% { transform: translateY(-14px); } }
-  @keyframes swish { 0%, 74%, 90%, 100% { transform: none; } 80% { transform: scaleY(1.3); } }
-  @keyframes bump { 0%, 76%, 88%, 100% { transform: none; } 79% { transform: translate(3px, -4px) scale(1.02); } 83% { transform: translate(-2px, 2px); } }
-  @keyframes pop {
-    0%, 76% { opacity: 0; transform: scale(0.5); }
-    80% { opacity: 1; transform: scale(1.22); }
-    84% { transform: scale(1); }
-    95% { opacity: 1; transform: scale(1); }
-    99%, 100% { opacity: 0; transform: scale(1); }
+  @keyframes clip-gamer {
+    0%   { transform: scale(1.03) translate3d(0, 4%, 0); }
+    48%  { transform: scale(1.16) translate3d(0, -4.5%, 0) rotate(-1deg); }
+    72%  { transform: scale(1.19) translate3d(0, -2.5%, 0) rotate(0.8deg); }
+    82%, 100% { transform: scale(1.15) translate3d(0, -3%, 0) rotate(0deg); }
   }
-  html.motion .scene .ball { animation: shot 5s linear infinite paused; }
-  html.motion .scene .player { transform-box: fill-box; transform-origin: 50% 100%; animation: jump 5s var(--ease) infinite paused; }
-  html.motion .scene .net { transform-box: fill-box; transform-origin: 50% 0; animation: swish 5s var(--ease) infinite paused; }
-  html.motion .scene .world { animation: bump 5s linear infinite paused; }
-  /* Every phone is a live clip: the scene plays and the caption pops in word by word. */
-  html.motion .phone .caption span { animation: pop 5s var(--ease) infinite paused; animation-delay: var(--d, 0s); }
-  html.motion .phone .caption span:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.2s); }
-  html.motion .phone .caption span:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.4s); }
-  html.motion .phone .scene * { animation-delay: var(--d, 0s); }
-  html.motion .version:nth-child(2) .phone { --d: -1.6s; }
-  html.motion .version:nth-child(3) .phone { --d: -3.2s; }
-  html.motion .playing :is(.ball, .player, .net, .world, .caption span) { animation-play-state: running; }
-
-  html.motion .pick .phone { --k: clamp(0, calc(var(--t) * 3), 1); transform: translateX(calc((1 - var(--k)) * 50%)); opacity: var(--k); }
-  html.motion .pick .scorebox { --k: clamp(0, calc((var(--t) - 0.1) * 4), 1); transform: translateX(calc((1 - var(--k)) * 40px)); opacity: var(--k); }
-  html.motion .pick .bar i { transform: scaleX(clamp(0, calc((var(--t) - var(--at)) * 3), 1)); }
-  html.motion .pick li:nth-child(1) .bar i { --at: 0.3; }
-  html.motion .pick li:nth-child(2) .bar i { --at: 0.4; }
-  html.motion .pick li:nth-child(3) .bar i { --at: 0.5; }
-
-  /* Ship: the three versions start stacked behind each other and fan out with scroll. */
-  html.motion .ship { --t: 0; }
-  html.motion .version { --f: clamp(0, calc((var(--t) - 0.15) * 1.7), 1); }
-  html.motion .version:nth-child(1) { transform: translateX(calc((1 - var(--f)) * 104%)) rotate(calc((1 - var(--f)) * -10deg)) scale(calc(0.9 + var(--f) * 0.1)); }
-  html.motion .version:nth-child(3) { transform: translateX(calc((1 - var(--f)) * -104%)) rotate(calc((1 - var(--f)) * 10deg)) scale(calc(0.9 + var(--f) * 0.1)); }
-  html.motion .version:nth-child(2) { transform: translateY(calc((1 - var(--f)) * -24px)) scale(calc(1.08 - var(--f) * 0.08)); }
-  html.motion .version b, html.motion .version span { opacity: var(--f); }
-
-  /* Pinned stage: wide, tall windows only (html.pin); beats crossfade by --o. */
-  @media (min-width: 768px) and (min-height: 740px) {
-    html.pin .find { height: 420vh; padding-block: 0; }
-    html.pin .find > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(16px, 3vh, 32px); }
-    html.pin .find h2 { margin-bottom: 0; font-size: clamp(34px, 4.6vw, 64px); max-width: none; }
-    html.pin .beats { display: grid; }
-    html.pin .beat { grid-area: 1 / 1; opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 40px)); pointer-events: none; }
-    html.pin .beat.active { pointer-events: auto; }
-    html.pin .cut .phone { width: min(260px, 60%, 34vh); }
-    html.pin .beat-num { font-size: clamp(48px, 6vw, 88px); }
-    html.pin .beat-steps { display: flex; gap: 8px; list-style: none; font-size: 13px; color: var(--faint); }
-    html.pin .beat-steps li { display: flex; align-items: center; gap: 8px; }
-    html.pin .beat-steps li + li::before { content: ""; width: 32px; height: 2px; background: var(--line); }
-    html.pin .beat-steps li.on { color: var(--cream); }
-    html.pin .beat-steps li.on::before { background: var(--amber); }
+  @keyframes clip-skate {
+    0%   { transform: scale(1.04) translate3d(4%, 5%, 0) rotate(1.5deg); }
+    52%  { transform: scale(1.17) translate3d(-2.5%, -5%, 0) rotate(-2.2deg); }
+    76%, 100% { transform: scale(1.14) translate3d(-1.5%, -3.5%, 0) rotate(-0.6deg); }
   }
+  @keyframes clip-podcast {
+    0%   { transform: scale(1.03) translate3d(-3.5%, 2%, 0); }
+    58%  { transform: scale(1.15) translate3d(2%, -2.5%, 0) rotate(0.6deg); }
+    78%, 100% { transform: scale(1.13) translate3d(1.5%, -2%, 0) rotate(0deg); }
+  }
+  @keyframes prog-fill {
+    0% { transform: scaleX(0); }
+    78%, 100% { transform: scaleX(0.82); }
+  }
+  @keyframes glow-freeze {
+    0% { opacity: 0; }
+    65% { opacity: 0.18; }
+    76% { opacity: 0.72; }
+    90%, 100% { opacity: 0.14; }
+  }
+  @keyframes eq-burst {
+    0% { transform: scaleY(0.2); }
+    20% { transform: scaleY(0.95); }
+    40% { transform: scaleY(0.4); }
+    60% { transform: scaleY(1); }
+    78%, 100% { transform: scaleY(0.55); }
+  }
+  @keyframes trail-draw {
+    0% { stroke-dashoffset: 220; opacity: 0; }
+    18% { opacity: 0.9; }
+    74%, 100% { stroke-dashoffset: 0; opacity: 0.65; }
+  }
+  @keyframes ball-arc {
+    0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
+    15% { opacity: 1; }
+    50% { transform: translate(64px, -96px) scale(1.05); }
+    76%, 100% { transform: translate(128px, -48px) scale(0.92); opacity: 1; }
+  }
+  @keyframes cap-freeze {
+    0%, 22% { opacity: 0; transform: translateY(8px) scale(0.72); }
+    55% { opacity: 1; transform: translateY(-2px) scale(1.12); }
+    76%, 100% { opacity: 1; transform: none; }
+  }
+
+  /* Run each 5-second animation once into its freeze-frame when .playing is active */
+  html.motion .playing .clip-hoops img { animation: clip-hoops 5s var(--ease) 1 forwards; }
+  html.motion .playing .clip-gamer img { animation: clip-gamer 5s var(--ease) 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-skate img { animation: clip-skate 5s var(--ease) 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-podcast img { animation: clip-podcast 5s var(--ease) 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-prog i { animation: prog-fill 5s var(--ease) 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-glow { animation: glow-freeze 5s var(--ease) 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-eq i { animation: eq-burst 5s ease-in-out 1 forwards; animation-delay: var(--d, 0s); }
+  html.motion .playing .clip-eq i:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.20s); }
+  html.motion .playing .clip-eq i:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.40s); }
+  html.motion .playing .clip-eq i:nth-child(4) { animation-delay: calc(var(--d, 0s) + 0.60s); }
+  html.motion .playing .shot-trail { animation: trail-draw 5s var(--ease) 1 forwards; }
+  html.motion .playing .shot-ball { animation: ball-arc 5s var(--ease) 1 forwards; }
+  html.motion .phone .caption span { opacity: 0; }
+  html.motion .playing .phone .caption span { animation: cap-freeze 3.2s var(--ease) 1 forwards; animation-delay: calc(var(--d, 0s) + 0.4s); }
+  html.motion .playing .phone .caption span:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.9s); }
+  html.motion .playing .phone .caption span:nth-child(3) { animation-delay: calc(var(--d, 0s) + 1.4s); }
+  html.motion .version:nth-child(2) .phone { --d: 0.35s; }
+  html.motion .version:nth-child(3) .phone { --d: 0.70s; }
 }
 </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Crema Clip","operatingSystem":"macOS, Windows","applicationCategory":"MultimediaApplication","url":"https://cremaclip.com/","description":"Local AI stream clipper for Mac and Windows."}
+  </script>
 </head>
 <body>
-<a class="skip" href="#get">Skip to download</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <span class="brand-icon"><img src="assets/app-icon-640.png" width="640" height="640" alt=""></span>
-    <span class="brand-name">Crema Clip</span>
+    <div class="brand-lockup">
+      <span class="brand-icon"><img src="assets/app-icon-640.png" width="640" height="640" alt=""></span>
+      <span class="brand-text">
+        <span class="brand-name">Crema Clip</span>
+        <span class="brand-tag">Crema the crop Clips</span>
+      </span>
+    </div>
+    <div class="top-status">
+      <a class="btn-tester btn-sm" href="https://crema-invite.stephenkingnit.workers.dev/download" target="_blank" rel="noreferrer noopener">Tester code</a>
+      <a class="btn-discord btn-sm" href="https://discord.gg/37Tfu6w" target="_blank" rel="noreferrer noopener">Join the Discord</a>
+    </div>
   </div>
 </header>
 
-<main>
-  <!-- 1 · Hero -->
+<main id="main">
+  <!-- 1 · Hero (Desktop App Window + 4 Points of Light + Animated Steam) -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-copy">
-      <div class="mark">
-        <img src="assets/app-icon-640.png" width="640" height="640" alt="">
-        <span class="steam" aria-hidden="true"><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i></span>
-      </div>
-      <h1 id="hero-title" class="land"><span class="w" style="--i: 0">Find</span> <span class="w" style="--i: 1">the</span> <span class="w hot" style="--i: 2">clip</span> <span class="w" style="--i: 3">in</span> <span class="w" style="--i: 4">the</span> <span class="w" style="--i: 5">whole</span> <span class="w" style="--i: 6">stream.</span></h1>
-      <p class="lede land-late">Crema Clip listens to your VOD and pulls the moments worth posting.</p>
-    </div>
-    <div class="river" aria-hidden="true">
-      <div class="river-track"><img src="assets/story/timeline-stream.svg" width="1440" height="120" alt=""><img src="assets/story/timeline-stream.svg" width="1440" height="120" alt=""></div>
-      <i class="sweep"></i>
-    </div>
     <div class="wrap">
-      <div class="stream-meta"><span>0:00</span><span>A 3-hour stream</span><span>3:00:00</span></div>
-      <div class="crema"></div>
+      <div class="app-frame">
+        <div class="app-bar">
+          <div class="app-bar-left">
+            <div class="mark">
+              <span class="mark-clip"><img src="assets/app-icon-640.png" width="640" height="640" alt="Crema Clip coffee mug icon"></span>
+              <span class="steam" aria-hidden="true"><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i><i class="steam-wisp"><i class="steam-sway"></i></i></span>
+            </div>
+            <div>
+              <p class="status-chip" style="margin-bottom: 8px;"><i class="dot-green" aria-hidden="true"></i>Local · Mac, Windows &amp; Linux</p>
+              <p class="brand-tag">Good crema takes a minute</p>
+            </div>
+          </div>
+          <p class="status-chip"><i class="dot-amber" aria-hidden="true"></i>Coming soon</p>
+        </div>
+
+        <div class="hero-copy">
+          <h1 id="hero-title" class="land"><span class="w" style="--i: 0">Find</span> <span class="w" style="--i: 1">the</span> <span class="w hot" style="--i: 2">clip</span> <span class="w" style="--i: 3">in</span> <span class="w" style="--i: 4">the</span> <span class="w" style="--i: 5">whole</span> <span class="w" style="--i: 6">stream.</span></h1>
+          <p class="lede land-late">Crema Clip listens to your VOD locally and pulls the moments worth posting.</p>
+        </div>
+
+        <div class="hero-wave-shell" aria-hidden="true">
+          <div class="river">
+            <div class="river-track"><img src="assets/story/timeline-stream.svg" width="1440" height="120" alt=""><img src="assets/story/timeline-stream.svg" width="1440" height="120" alt=""></div>
+            <div class="clip-window"></div>
+            <i class="sweep"></i>
+          </div>
+          <div class="stream-meta"><span>0:00</span><span>A 3-hour stream · 1 clip locked</span><span>3:00:00</span></div>
+          <div class="crema"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -339,7 +513,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
           <div class="beat-copy">
             <p class="beat-num" aria-hidden="true">01</p>
             <h3>Listen</h3>
-            <p><strong>It reads the whole stream.</strong> Every word is transcribed on your Mac, and the lines where something happens light up.</p>
+            <p><strong>It reads the whole stream.</strong> Every word is transcribed locally on your machine, and the lines where something happens light up.</p>
           </div>
           <div class="panel">
             <p class="transcript">so we're messing around in the lobby and <mark>wait, did you see that?</mark> he just <mark>hits the full-court shot</mark> first try and I'm like <mark>no way, clip that</mark> okay okay, run it back</p>
@@ -356,30 +530,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
           </div>
           <div class="panel cut">
             <div class="phone">
-              <svg class="scene" viewBox="0 0 360 640" role="img" aria-label="A full-court trick shot swishes through the hoop">
-                <g class="world">
-                  <rect width="360" height="640" fill="#140F0C"/>
-                  <g class="sun"><circle cx="262" cy="170" r="54" fill="#E8A33D" opacity="0.85"/></g>
-                  <g class="far">
-                    <rect x="0" y="300" width="70" height="380" fill="#16110E"/>
-                    <rect x="84" y="250" width="56" height="430" fill="#221A16"/>
-                    <g fill="#E8A33D" opacity="0.5"><rect x="96" y="272" width="10" height="14" rx="1"/><rect x="120" y="272" width="10" height="14" rx="1"/><rect x="96" y="306" width="10" height="14" rx="1"/><rect x="120" y="306" width="10" height="14" rx="1"/><rect x="96" y="340" width="10" height="14" rx="1"/><rect x="120" y="340" width="10" height="14" rx="1"/><rect x="96" y="374" width="10" height="14" rx="1"/><rect x="120" y="374" width="10" height="14" rx="1"/><rect x="96" y="408" width="10" height="14" rx="1"/><rect x="120" y="408" width="10" height="14" rx="1"/><rect x="96" y="442" width="10" height="14" rx="1"/><rect x="120" y="442" width="10" height="14" rx="1"/><rect x="96" y="476" width="10" height="14" rx="1"/><rect x="120" y="476" width="10" height="14" rx="1"/></g>
-                  </g>
-                  <rect x="0" y="520" width="360" height="120" fill="#2A211B"/>
-                  <rect x="0" y="520" width="360" height="4" fill="#3A2E25"/>
-                  <rect x="318" y="300" width="8" height="220" fill="#3A2E25"/>
-                  <rect x="286" y="286" width="46" height="34" rx="2" fill="#221A16" stroke="#AA9B8A" stroke-width="2"/>
-                  <g class="player">
-                    <circle cx="70" cy="438" r="9" fill="#F0E4D2"/>
-                    <rect x="63" y="449" width="14" height="26" rx="4" fill="#F0E4D2"/>
-                    <path d="M66 474 L62 518 M74 474 L80 518" stroke="#F0E4D2" stroke-width="5" stroke-linecap="round"/>
-                    <path class="arms" d="M66 453 L60 428 M74 453 L82 428" stroke="#F0E4D2" stroke-width="4" stroke-linecap="round"/>
-                  </g>
-                  <circle class="ball" cx="86" cy="420" r="9" fill="#E8A33D" stroke="#140F0C" stroke-width="1.5"/>
-                  <path class="net" d="M272 328 L278 354 L292 354 L298 328 M280 328 L284 354 M290 328 L286 354" fill="none" stroke="#F0E4D2" stroke-width="2" opacity="0.7"/>
-                  <rect x="268" y="324" width="34" height="5" rx="2" fill="#E8A33D"/>
-                </g>
-              </svg>
+              <div class="scene clip-art clip-hoops"><img src="assets/story/clip-hoops.jpg?v=wc2" width="360" height="640" alt="Athletic basketball player silhouette mid-air taking a buzzer-beater jump shot"><div class="clip-fx" aria-hidden="true"><div class="clip-prog"><i></i></div><div class="clip-glow"></div><svg class="clip-arc" viewBox="0 0 360 640"><path class="shot-trail" d="M126 300 Q195 160 258 248"/><circle class="shot-ball" cx="126" cy="300" r="7"/></svg></div></div>
               <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
               <img class="handle start" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
               <img class="handle end" src="assets/story/trim-handle.svg" width="12" height="40" alt="">
@@ -396,7 +547,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
           </div>
           <div class="panel pick">
             <div class="phone">
-              <img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt="">
+              <div class="scene clip-art clip-hoops"><img src="assets/story/clip-hoops.jpg?v=wc2" width="360" height="640" alt="Athletic basketball player silhouette mid-air taking a buzzer-beater jump shot"><div class="clip-fx" aria-hidden="true"><div class="clip-prog"><i></i></div><div class="clip-glow"></div><svg class="clip-arc" viewBox="0 0 360 640"><path class="shot-trail" d="M126 300 Q195 160 258 248"/><circle class="shot-ball" cx="126" cy="300" r="7"/></svg></div></div>
               <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
               <p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p>
             </div>
@@ -423,15 +574,27 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
       </div>
       <div class="versions">
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
+          <div class="phone">
+            <div class="scene clip-art clip-gamer"><img src="assets/story/clip-gamer.jpg?v=wc2" width="360" height="640" alt="Streamer silhouette celebrating a clutch play at a desk"><div class="clip-fx" aria-hidden="true"><div class="clip-prog"><i></i></div><div class="clip-eq"><i></i><i></i><i></i><i></i></div><div class="clip-glow"></div></div></div>
+            <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
+            <p class="caption"><span>CLUTCH</span> <span>THE</span> <span>ROUND</span></p>
+          </div>
           <b>TikTok</b><span>9:16 · captions on</span>
         </div>
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
+          <div class="phone">
+            <div class="scene clip-art clip-skate"><img src="assets/story/clip-skate.jpg?v=wc2" width="360" height="640" alt="Skateboarder silhouette mid-air kickflipping over a ramp"><div class="clip-fx" aria-hidden="true"><div class="clip-prog"><i></i></div><div class="clip-glow"></div></div></div>
+            <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
+            <p class="caption"><span>CLEAN</span> <span>FIRST</span> <span>TRY</span></p>
+          </div>
           <b>Reels</b><span>9:16 · captions on</span>
         </div>
         <div class="version">
-          <div class="phone"><img class="still" src="assets/story/clip-still.svg" width="360" height="640" alt=""><img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt=""><p class="caption"><span>NO WAY,</span> <span>CLIP</span> <span>THAT</span></p></div>
+          <div class="phone">
+            <div class="scene clip-art clip-podcast"><img src="assets/story/clip-podcast.jpg?v=wc2" width="360" height="640" alt="Podcast host silhouette gesturing at a studio boom mic"><div class="clip-fx" aria-hidden="true"><div class="clip-prog"><i></i></div><div class="clip-eq"><i></i><i></i><i></i><i></i></div><div class="clip-glow"></div></div></div>
+            <img class="frame" src="assets/story/phone-frame.svg" width="364" height="644" alt="">
+            <p class="caption"><span>WAIT,</span> <span>RUN</span> <span>THAT BACK</span></p>
+          </div>
           <b>Shorts</b><span>9:16 · captions on</span>
         </div>
       </div>
@@ -441,22 +604,26 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   <!-- 4 · Local first -->
   <section class="local" aria-labelledby="local-title">
     <div class="wrap">
-      <h2 id="local-title">Runs on your Mac. Light on it too.</h2>
+      <h2 id="local-title">Runs on your computer. Light on it too.</h2>
       <ul class="stats">
         <li class="stat"><b>0</b><span>uploads needed</span></li>
-        <li class="stat"><b>~4 GB</b><span>peak memory, M1 Pro</span></li>
+        <li class="stat"><b>~4 GB</b><span>peak memory</span></li>
         <li class="stat"><b>Off</b><span>cloud, unless you turn it on</span></li>
       </ul>
-      <p class="note">From our own load tests with the larger 4B model. The default small model uses under 1 GB.</p>
+      <p class="note">Built for Mac, Windows, and Linux. Everything stays local on your machine.</p>
     </div>
   </section>
 
-  <!-- 5 · Download -->
+  <!-- 5 · Pre-launch Status & Community -->
   <section class="get" id="get" aria-labelledby="get-title" tabindex="-1">
     <div class="wrap">
-      <h2 id="get-title">Get Crema Clip</h2>
-      <p class="lede">For Mac. Good crema takes a minute.</p>
-      <p class="soon"><span class="led" aria-hidden="true"></span>Coming soon</p>
+      <h2 id="get-title">Good crema takes a minute.</h2>
+      <p class="lede">Built for Mac, Windows, and Linux. Follow progress and early tester updates in Discord.</p>
+      <div class="cta-row">
+        <p class="soon"><span class="led" aria-hidden="true"></span>Coming soon</p>
+        <a class="btn-tester" href="https://crema-invite.stephenkingnit.workers.dev/download" target="_blank" rel="noreferrer noopener">Tester code</a>
+        <a class="btn-discord" href="https://discord.gg/37Tfu6w" target="_blank" rel="noreferrer noopener">Join the Discord</a>
+      </div>
     </div>
   </section>
 </main>
@@ -466,8 +633,7 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
 </footer>
 
 <script>
-/* One scroll loop drives everything: each scene gets --t (0 to 1) from where it sits, so motion
-   plays forward and rewinds with scroll. Nothing runs with reduced motion. */
+/* Kinetic scroll & pointer-tilt loop with tight stacked beats (no 420vh pin trap). */
 (() => {
   if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
   const root = document.documentElement;
@@ -475,68 +641,39 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   const $ = (s) => document.querySelector(s);
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const set = (el, name, v) => el.style.setProperty(name, v.toFixed(3));
-  const hero = $(".hero"), crema = $(".crema"), find = $(".find"), ship = $(".ship");
+  const hero = $(".hero"), crema = $(".crema"), ship = $(".ship");
   const beats = [...document.querySelectorAll(".beat")];
-  const steps = [...document.querySelectorAll(".beat-steps li")];
-  const cut = $(".cut"), score = $("[data-score]"), count = $("[data-count]");
-  // Live clips: copy the cut scene into the other phones, so every phone plays.
-  const sceneSrc = $(".cut .scene");
-  document.querySelectorAll(".pick .still, .version .still").forEach((img) => {
-    const svg = sceneSrc.cloneNode(true);
-    svg.removeAttribute("role"); svg.removeAttribute("aria-label"); svg.setAttribute("aria-hidden", "true");
-    img.replaceWith(svg);
-  });
-  const pick = $(".pick");
-  const pinQuery = matchMedia("(min-width: 768px) and (min-height: 740px)");
+  const cut = $(".cut"), pick = $(".pick"), score = $("[data-score]"), count = $("[data-count]");
   let frame = 0;
 
   const draw = () => {
     frame = 0;
     const vh = innerHeight;
     const h = hero.getBoundingClientRect();
-    set(hero, "--t", clamp(-h.top / h.height));
-    set(crema, "--p", clamp(scrollY / (vh * 0.45)));
+    set(hero, "--t", clamp(-h.top / Math.max(1, h.height)));
+    set(crema, "--p", clamp(scrollY / Math.max(1, vh * 0.45)));
 
     const local = [];
-    if (root.classList.contains("pin")) {
-      const f = find.getBoundingClientRect();
-      const p = clamp(-f.top / Math.max(1, f.height - vh)) * beats.length;
-      beats.forEach((beat, i) => {
-        const fadeIn = i === 0 ? 1 : clamp((p - i + 0.1) / 0.1);
-        const fadeOut = i === beats.length - 1 ? 1 : clamp((i + 1 - p + 0.1) / 0.1);
-        const o = Math.min(fadeIn, fadeOut);
-        local[i] = clamp((p - i) / 0.85);
-        set(beat, "--t", local[i]);
-        set(beat, "--o", o);
-        beat.classList.toggle("active", o > 0.5);
-      });
-      steps.forEach((s, i) => s.classList.toggle("on", p >= i));
-    } else {
-      beats.forEach((beat, i) => {
-        const r = beat.getBoundingClientRect();
-        local[i] = clamp((vh * 0.9 - r.top) / (r.height * 0.95));
-        set(beat, "--t", local[i]);
-        set(beat, "--o", 1);
-      });
-    }
-    score.textContent = String(Math.round(87 * clamp((local[2] - 0.1) / 0.45)));
+    beats.forEach((beat, i) => {
+      const r = beat.getBoundingClientRect();
+      local[i] = clamp((vh * 0.92 - r.top) / Math.max(1, r.height * 0.85));
+      set(beat, "--t", local[i]);
+    });
+    if (score) score.textContent = String(Math.round(87 * clamp((local[2] - 0.05) / 0.55)));
     const c = cut.getBoundingClientRect();
-    const cutShown = root.classList.contains("pin") ? beats[1].classList.contains("active") : c.bottom > 0 && c.top < vh;
-    cut.classList.toggle("playing", cutShown && c.bottom > 0 && c.top < vh);
+    cut.classList.toggle("playing", c.bottom > 0 && c.top < vh);
     const pk = pick.getBoundingClientRect();
-    const pickShown = root.classList.contains("pin") ? beats[2].classList.contains("active") : true;
-    pick.classList.toggle("playing", pickShown && pk.bottom > 0 && pk.top < vh);
+    pick.classList.toggle("playing", pk.bottom > 0 && pk.top < vh);
 
     const s = ship.getBoundingClientRect();
-    const st = clamp((vh - s.top) / (vh * 0.95));
+    const st = clamp((vh - s.top) / Math.max(1, vh * 0.85));
     set(ship, "--t", st);
     ship.classList.toggle("playing", s.bottom > 0 && s.top < vh);
-    count.textContent = String(1 + Math.round(2 * clamp((st - 0.25) / 0.5)));
+    if (count) count.textContent = String(1 + Math.round(2 * clamp((st - 0.2) / 0.5)));
   };
   const request = () => { if (!frame) frame = requestAnimationFrame(draw); };
   addEventListener("scroll", request, { passive: true });
-  addEventListener("resize", request, { passive: true });
-  // Pointer tilt (mouse/trackpad only): -1..1 from the window centre, one rAF per move.
+  addEventListener("resize", request);
   if (matchMedia("(pointer: fine)").matches) {
     let tilt = 0, mx = 0, my = 0;
     addEventListener("pointermove", (e) => {
@@ -544,13 +681,8 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
       if (!tilt) tilt = requestAnimationFrame(() => { tilt = 0; set(root, "--mx", mx); set(root, "--my", my); });
     }, { passive: true });
   }
-
-  // Hero loops (stream drift, playhead, steam) pause once the hero is off screen.
   new IntersectionObserver(([e]) => hero.classList.toggle("inview", e.isIntersecting)).observe(hero);
-
-  const setPin = () => { root.classList.toggle("pin", pinQuery.matches); request(); };
-  pinQuery.addEventListener("change", setPin);
-  setPin();
+  request();
 })();
 </script>
 </body>
