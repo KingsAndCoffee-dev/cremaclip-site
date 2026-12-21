@@ -96,7 +96,7 @@ body::before {
   background: var(--top-wash); mask-image: linear-gradient(to bottom, #000, transparent);
 }
 .top { padding-block: 20px; position: relative; z-index: 2; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.top .wrap { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
 .brand-lockup { display: flex; align-items: center; gap: 12px; }
 .brand-icon {
   width: 38px; height: 38px; border-radius: var(--r-8); overflow: hidden;
@@ -130,12 +130,12 @@ body::before {
   background: linear-gradient(180deg, rgb(var(--lt-cream) / .045) 0%, rgb(var(--lt-cream) / 0) 42%);
 }
 .app-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
   padding-bottom: 20px; margin-bottom: clamp(24px, 3.2vw, 36px);
   border-bottom: 1px solid var(--line);
 }
-.app-bar-left { display: flex; align-items: center; gap: 18px; }
-.hero-copy { display: grid; gap: 18px; }
+.app-bar-left { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.hero-copy { display: grid; gap: 18px; justify-items: center; text-align: center; }
 /* 4-point Crisp Lighting on the Crema Clip Mug Tile */
 .mark {
   position: relative; isolation: isolate;
@@ -180,12 +180,13 @@ body::before {
 .crema { height: 4px; margin-top: 10px; background: var(--amber); box-shadow: 0 0 16px var(--amber-60); transform-origin: left center; }
 
 /* 2 · Find the moment */
-.find h2 { max-width: 24ch; margin-bottom: 28px; }
+.find h2 { max-width: 24ch; margin: 0 auto 28px; text-align: center; }
 .beats { display: grid; gap: 28px; }
-.beat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.5vw, 44px); align-items: center; }
+.beat { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3.5vw, 44px); justify-items: center; text-align: center; }
+.beat .panel { width: min(100%, 720px); }
 .beat-num { font: 800 32px/1 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); margin-bottom: 8px; }
 .beat-copy h3 { margin-bottom: 12px; }
-.beat-copy p { color: var(--muted); max-width: 34ch; font-size: clamp(17px, 1.5vw, 20px); }
+.beat-copy p { color: var(--muted); max-width: 34ch; margin-inline: auto; font-size: clamp(17px, 1.5vw, 20px); }
 .beat-copy strong { color: var(--cream); font-weight: 600; }
 .beat-steps { display: none; }
 
@@ -202,7 +203,7 @@ body::before {
 .transcript { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.75; color: var(--faint); margin-bottom: 20px; }
 .transcript mark { position: relative; background: none; color: var(--cream); box-shadow: inset 0 -2px 0 var(--amber); }
 .wave { position: relative; overflow: hidden; }
-.moments { display: flex; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; align-items: center; }
+.moments { display: flex; justify-content: center; gap: 8px; margin-top: 14px; color: var(--muted); font-size: 13px; flex-wrap: wrap; align-items: center; }
 .moments span { padding: 4px 9px; border: 1px solid var(--amber); border-radius: var(--r-4); color: var(--cream); font-variant-numeric: tabular-nums; }
 
 .cut { display: grid; place-items: center; }
@@ -240,7 +241,7 @@ body::before {
 .bar i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--amber); transform-origin: left center; }
 
 /* 3 · Ship */
-.ship-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.ship-head { display: flex; align-items: baseline; justify-content: center; text-align: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
 .ship-count { font: 800 clamp(44px, 5vw, 64px)/0.9 "Mona Sans", sans-serif; font-stretch: 112%; color: var(--amber); font-variant-numeric: tabular-nums; }
 .ship-head h2 { max-width: none; }
 .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.5vw, 28px); }
@@ -253,11 +254,12 @@ body::before {
 
 /* 4 · Local first: the amber block */
 .local { background: var(--amber); color: var(--bg); }
-.local h2 { max-width: 22ch; margin-bottom: 24px; }
+.local { text-align: center; }
+.local h2 { max-width: 22ch; margin: 0 auto 24px; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); list-style: none; }
 .stat b { display: block; font: 800 clamp(36px, 4.5vw, 56px)/0.95 "Mona Sans", sans-serif; font-stretch: 112%; margin-bottom: 6px; }
 .stat span { font-size: clamp(16px, 1.5vw, 19px); font-weight: 500; }
-.local .note { margin-top: 36px; font-size: 14px; max-width: 60ch; color: var(--panel); }
+.local .note { margin: 36px auto 0; font-size: 14px; max-width: 60ch; color: var(--panel); }
 
 /* 5 · Download */
 .get { text-align: center; }
@@ -349,14 +351,14 @@ body::before {
 .btn-tester:focus-visible { outline-color: var(--amber); outline-offset: 3px; }
 .btn-sm { height: 36px; padding: 0 14px; font-size: 14px; border-radius: var(--r-8); }
 .led { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px var(--amber-70); }
-footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
+footer { text-align: center; padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); }
 
 @media (max-width: 767px) {
-  .beat, .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: minmax(0, 1fr); }
   .versions { gap: 10px; }
   .version > span { display: none; }
   .pick { grid-template-columns: minmax(0, 1fr); }
-  .pick .phone { justify-self: start; }
+  .pick .phone { justify-self: center; }
   p.brand-tag { font-size: 11px; letter-spacing: 0.1em; }
   .status-chip { white-space: nowrap; font-size: 12px; padding-inline: 10px; }
   .stream-meta > span:nth-child(2) { text-align: center; }
