@@ -176,7 +176,7 @@ body::before {
 .river-track { display: flex; height: 100%; width: max-content; }
 .river-track img { height: 100%; width: auto; max-width: none; }
 .sweep { display: none; }
-.stream-meta { display: flex; justify-content: space-between; color: var(--faint); font-size: 13px; margin-top: 12px; }
+.stream-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--faint); font-size: 13px; margin-top: 12px; }
 .crema { height: 4px; margin-top: 10px; background: var(--amber); box-shadow: 0 0 16px var(--amber-60); transform-origin: left center; }
 
 /* 2 · Find the moment */
@@ -357,6 +357,9 @@ footer { padding-block: 32px 44px; color: var(--faint); font-size: 14px; border-
   .version > span { display: none; }
   .pick { grid-template-columns: minmax(0, 1fr); }
   .pick .phone { justify-self: start; }
+  p.brand-tag { font-size: 11px; letter-spacing: 0.1em; }
+  .status-chip { white-space: nowrap; font-size: 12px; padding-inline: 10px; }
+  .stream-meta > span:nth-child(2) { text-align: center; }
 }
 
 /* ===== Kinetic Night Roast Motion (restored animations + tight vertical height) ===== */
