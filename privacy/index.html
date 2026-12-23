@@ -40,7 +40,7 @@ footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
 <main>
 <nav><a href="/">Crema Clip</a><a href="/terms/">Terms</a><a href="/privacy/" aria-current="page">Privacy</a></nav>
 <h1>Crema Clip Privacy Policy</h1>
-<div class="note"><strong>DRAFT — needs legal review.</strong><br><strong>Policy Version:</strong> <code>2026-12-08-draft.1</code><br><strong>Effective Date:</strong> December 22, 2026<br><strong>Terms of Use URL:</strong> <a href="https://cremaclip.com/terms/">https://cremaclip.com/terms/</a><br><strong>Operator:</strong> Kings And Coffee ("Crema Clip", "we", "us")<br><strong>Privacy Contact:</strong> <code>info@cremaclip.com</code> · Tampa, Florida</div>
+<div class="note"><strong>Policy Version:</strong> <code>2026-12-05-draft.2</code><br><strong>Effective Date:</strong> December 23, 2026<br><strong>Privacy Policy URL:</strong> <a href="https://cremaclip.com/privacy/">https://cremaclip.com/privacy/</a><br><strong>Terms of Use URL:</strong> <a href="https://cremaclip.com/terms/">https://cremaclip.com/terms/</a><br><strong>Operator:</strong> Stephen Kimball, an individual doing business as Kings And Coffee ("Crema Clip", "we", "us")<br><strong>Privacy Contact:</strong> <a href="mailto:info@cremaclip.com">info@cremaclip.com</a> · Tampa, Florida</div>
 <h2>1. Overview &amp; Local-First Architecture</h2>
 <p>Crema Clip is a desktop application that helps creators find, edit, caption, and publish short clips from long-form videos and stream VODs. By default, video processing, transcription, face tracking, OCR, rendering, and local AI features run <strong>locally on your computer</strong>, and your project files, profiles, and encrypted credentials remain stored locally on your device.</p>
 <p>You must agree to this Privacy Policy before using Crema Clip's features. This Privacy Policy remains accessible at all times inside the app under <strong>Settings &gt; Legal</strong> and <strong>About</strong>, as well as at <a href="https://cremaclip.com/privacy/">https://cremaclip.com/privacy/</a>.</p>
@@ -55,13 +55,13 @@ footer { margin-top: 56px; color: var(--muted); font-size: 14px; }
 Identify your connected Google account / destination YouTube channel name and ID so you can verify where videos are uploaded.
 </li><li>
 Upload videos and user-confirmed metadata (title, description, tags, privacy visibility, Made for Kids declaration, and altered/synthetic media disclosure) that you explicitly choose to publish to YouTube.
- Crema Clip stores OAuth access and refresh tokens locally on your computer in an encrypted SQLite database. Crema Clip does <strong>not</strong> sell Google user data, does <strong>not</strong> use Google user data for advertising, and does <strong>not</strong> transfer Google user data to third-party AI models or external servers other than communicating directly with Google/YouTube APIs to perform actions you initiate.
 </li></ul>
+<p>Crema Clip stores OAuth access and refresh tokens locally on your computer in an encrypted SQLite database. Crema Clip does <strong>not</strong> sell Google user data, does <strong>not</strong> use Google user data for advertising, and does <strong>not</strong> transfer Google user data to third-party AI models or external servers other than communicating directly with Google/YouTube APIs to perform actions you initiate.</p>
 <h3>Revoking Google / YouTube Access &amp; Data Deletion</h3>
 <ul><li>
-<strong>In-app revocation:</strong> Open <strong>Settings &gt; Accounts</strong>, find <strong>YouTube / Google</strong>, and click <strong>Disconnect / Revoke</strong>. Crema Clip immediately sends a token revocation request to Google's revocation endpoint (<code>https://oauth2.googleapis.com/revoke</code>) and deletes all locally stored Google OAuth tokens, pending OAuth state, and stored Google/YouTube account identity data immediately (and in all cases within <strong>7 calendar days</strong>).
+<strong>In-app revocation:</strong> Open <strong>Settings &gt; Accounts</strong>, find <strong>YouTube / Google</strong>, and click <strong>Disconnect / Revoke</strong>. Crema Clip immediately sends a token revocation request to Google's revocation endpoint (<code>https://oauth2.googleapis.com/revoke</code>) and deletes all locally stored Google OAuth tokens, pending OAuth state, and stored Google/YouTube account identity data immediately. If you revoke access from your Google Account instead, Crema Clip deletes its local Google tokens the next time it checks its connection, and in any case within 30 days.
 </li><li>
-<strong>Via Google security settings:</strong> In addition to Crema Clip's in-app disconnect control, you can revoke Crema Clip's access to your Google Account at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. If you revoke access on Google's site, Crema Clip will detect invalid tokens on recheck and delete associated stored Google API data within <strong>30 calendar days</strong> (or immediately when you click Disconnect in Settings).
+<strong>Via Google security settings:</strong> In addition to Crema Clip's in-app disconnect control, you can revoke Crema Clip's access to your Google Account at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. If you revoke access on Google's site, Crema Clip will detect invalid tokens on recheck and delete associated stored Google API data within <strong>30 calendar days</strong> (or immediately when you click Disconnect in Settings). Google data is never retained longer than needed for the features described here.
 </li></ul>
 <h2>3. Other Connected Platform Accounts (Twitch, Kick, TikTok, Meta / Instagram &amp; Facebook)</h2>
 <p>When you optionally connect a third-party platform account:</p>
@@ -71,8 +71,8 @@ Upload videos and user-confirmed metadata (title, description, tags, privacy vis
 <strong>TikTok (when enabled):</strong> Used to retrieve creator info (such as creator nickname, privacy options, interaction settings, and maximum post duration) and publish videos you explicitly confirm on the TikTok upload screen.
 </li><li>
 <strong>Meta / Instagram &amp; Facebook (when enabled):</strong> Used to identify your destination account and publish clips you explicitly confirm immediately before posting.
- We delete stored platform OAuth tokens and cached account data immediately upon disconnect, revocation, or deletion request.
 </li></ul>
+<p>We delete stored platform OAuth tokens and cached account data immediately upon disconnect, revocation, or deletion request.</p>
 <h2>4. Local AI vs. Optional Cloud AI Providers</h2>
 <ul><li>
 <strong>Local AI (default):</strong> Local models (such as Whisper for transcription, YuNet for face tracking, Tesseract for OCR, and optional local LLMs like SmolLM2 or Ollama) run entirely on your computer. No video, audio, or transcript data leaves your device.
@@ -100,35 +100,53 @@ Browser sign-in cookies can grant access to the associated account. <strong>Cook
 </li><li>
 You can disable browser-cookie import or delete any saved <code>cookies.txt</code> file at any time in <strong>Settings</strong>.
 </li></ul>
-<h2>6. Data Storage, Security, Retention &amp; Deletion</h2>
+<h2>6. Information That Leaves Your Device</h2>
+<p>Crema Clip has no user accounts of its own, does not collect analytics, telemetry, or crash reports, and we operate no servers that receive your content. (The in-app "analytics" feature only shows you your own platform statistics, fetched from those platforms with your permission.) Network activity happens only in these cases:</p>
+<ul><li>
+<strong>Platform connections you set up</strong> (YouTube/Google, Twitch, Kick, TikTok, Meta), and uploads you confirm. Those platforms receive what you publish and handle it under their own policies.
+</li><li>
+<strong>Model and tool downloads.</strong> Local AI models and tools are downloaded on demand from their public hosts (for example Hugging Face or GitHub). Those hosts can see your IP address and what you download.
+</li><li>
+<strong>URL import.</strong> If you use URL import, your computer contacts the source site directly.
+</li><li>
+<strong>Optional cloud AI</strong> (off by default; see Section 4).
+</li><li>
+<strong>Optional public share / tunnel helper</strong> (<code>cloudflared</code>), only if you turn it on. If included in your version and turned on, it lets you reach your own local Crema Clip from another device or your own agent through a Cloudflare tunnel, protected by local authentication. It is off by default, and traffic through it passes through Cloudflare under Cloudflare's terms.
+</li><li>
+<strong>Tester invite codes and install ID (invite-only builds):</strong> While Crema Clip is invite-only, the app creates a random install ID on your computer (not tied to your name, email, or hardware serial). When you enter an invite code, and about once a day while online, the app sends that code, the install ID, and the app version to our invite server (hosted on Cloudflare). The server stores them with first-seen and last-seen times so each code works on one computer, and records attempts to use a code on another computer. Nothing else about you or your clips is sent. When you use the invite download page, the server also records the time of each code check and keeps a one-way hash of your IP address for 24 hours to limit wrong guesses. Update checks send the install ID the same way. To have this record deleted, contact <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>.
+</li></ul>
+<p>We do not sell your personal information, and we do not use it for advertising or profiling.</p>
+<h2>7. Data Storage, Security, Retention &amp; Deletion</h2>
 <ul><li>
 <strong>Local storage:</strong> Profiles, clips, metadata, logs, and encrypted secrets/tokens are stored locally in Crema Clip's application data directory (<code>DATA_DIR</code> / <code>crema.db</code>). API keys and OAuth tokens are encrypted at rest using Fernet symmetric encryption with a local key.
 </li><li>
-<strong>Tester invite codes and install ID:</strong> While Crema Clip is invite-only, the app creates a random install ID on your computer (not tied to your name, email, or hardware serial). When you enter an invite code, and about once a day while online, the app sends that code, the install ID, and the app version to our invite server (hosted on Cloudflare). The server stores them with first-seen and last-seen times so each code works on one computer, and records attempts to use a code on another computer. Nothing else about you or your clips is sent. When you use the invite download page, the server also records the time of each code check and keeps a one-way hash of your IP address for 24 hours to limit wrong guesses. Update checks send the install ID the same way. To have this record deleted, contact <code>info@cremaclip.com</code>.
-</li><li>
 <strong>Retention:</strong> Local project files and settings remain on your computer until you delete them in the app or remove the Crema Clip data folder. OAuth tokens and authorized platform account records are deleted immediately when you disconnect an account.
 </li><li>
-<strong>Deletion:</strong> You can disconnect any account in <strong>Settings &gt; Accounts</strong>, remove any saved API key in <strong>Settings &gt; AI</strong>, or delete all local app data by removing Crema Clip's data folder on your device. For any privacy or deletion inquiries, contact <code>info@cremaclip.com</code>.
+<strong>Deletion:</strong> You can disconnect any account in <strong>Settings &gt; Accounts</strong>, remove any saved API key in <strong>Settings &gt; AI</strong>, or delete all local app data by removing Crema Clip's data folder on your device. For any privacy or deletion inquiries, contact <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>.
 </li></ul>
-<h2>7. Children's Privacy (13+)</h2>
-<p>Crema Clip is a general-audience application and is <strong>not directed to children under 13 years of age</strong> (or under 16 in EEA/UK jurisdictions where a higher age of digital consent applies under GDPR Article 8). We require users to confirm they are at least 13 years old on first launch and do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information, please contact <code>info@cremaclip.com</code>.</p>
-<h2>8. Regional Privacy Rights (EEA/UK GDPR &amp; California CCPA/CPRA)</h2>
+<h2>8. Children's Privacy (13+)</h2>
+<p>Crema Clip is a general-audience application and is <strong>not directed to children under 13 years of age</strong> (or under 16 in EEA/UK jurisdictions where a higher age of digital consent applies under GDPR Article 8). We require users to confirm they are at least 13 years old on first launch and do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided personal information, please contact <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>.</p>
+<h2>9. Regional Privacy Rights (EEA/UK GDPR &amp; California CCPA/CPRA)</h2>
 <ul><li>
 <strong>EEA / UK Users (GDPR):</strong> Where GDPR applies, we rely on contract performance (providing local editing/upload features you request) and your explicit, freely given, separate consent (such as enabling optional cloud AI providers or connecting OAuth accounts). You have the right to access, rectify, erase, restrict, or port your personal data, withdraw consent at any time, and lodge a complaint with a supervisory authority.
 </li><li>
+<strong>Controller:</strong> For GDPR purposes, the operator named above is the controller of any personal data it receives. Because data stays on your device by default, in most cases we do not receive your personal data at all.
+</li><li>
 <strong>California Users (CCPA / CPRA):</strong> Crema Clip does <strong>not</strong> sell or share personal information for cross-context behavioral advertising. Where CCPA/CPRA applies, California residents have the right to know what personal information is collected, request deletion, correct inaccuracies, and not be discriminated against for exercising privacy rights.
 </li></ul>
-<h2>9. Changes to This Privacy Policy</h2>
-<p>We version this Privacy Policy (<code>2026-12-08-draft.1</code>). If we make material changes—especially any new use of Google/YouTube API data or cloud AI sharing—we will update the policy version and prompt you to review and re-accept the updated policy before continuing to use Crema Clip.</p>
-<h2>10. Contact Us</h2>
+<h2>10. Changes to This Privacy Policy</h2>
+<p>We version this Privacy Policy (<code>2026-12-05-draft.2</code>). If we make material changes—especially any new use of Google/YouTube API data or cloud AI sharing—we will update the policy version and prompt you to review and re-accept the updated policy before continuing to use Crema Clip.</p>
+<h2>11. Contact Us</h2>
 <p>For questions about this Privacy Policy, your data, or privacy requests, contact:</p>
 <ul><li>
-<strong>Email:</strong> <code>info@cremaclip.com</code>
+<strong>Email:</strong> <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>
 </li><li>
-<strong>Support / Issue Reporting:</strong> <code>mailto:info@cremaclip.com</code>
+<strong>Support / Issue Reporting:</strong> <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>
 </li><li>
 <strong>Address:</strong> Tampa, Florida
 </li></ul>
+<h2>Language</h2>
+<p>Crema Clip may be shown in Spanish (es-419) or other languages, but this document is provided in English only. If a translation is ever provided, the English version controls.</p>
 <footer>Questions: <a href="mailto:info@cremaclip.com">info@cremaclip.com</a></footer>
 </main>
 </body>
