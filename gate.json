@@ -1,0 +1,39 @@
+{
+  "steps": [
+    {
+      "name": "tree",
+      "fast": true,
+      "run": [
+        "python3",
+        "../project-toolkit/tools/tree_check.py"
+      ]
+    },
+    {
+      "name": "secrets",
+      "fast": true,
+      "run": [
+        "node",
+        "../project-toolkit/tools/secret_scan.mjs",
+        "."
+      ]
+    },
+    {
+      "name": "ui",
+      "fast": true,
+      "run": [
+        "python3",
+        "../project-toolkit/tools/ui_check.py",
+        "."
+      ]
+    },
+    {
+      "name": "a11y",
+      "fast": true,
+      "run": [
+        "python3",
+        "../project-toolkit/tools/a11y_check.py",
+        "."
+      ]
+    }
+  ]
+}
