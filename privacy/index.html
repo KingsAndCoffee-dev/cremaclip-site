@@ -85,7 +85,14 @@ Read public information about videos and channels, such as view counts and subsc
 <strong>Meta / Instagram &amp; Facebook (when enabled):</strong> Used to identify your destination account and publish clips you explicitly confirm immediately before posting.
 </li></ul>
 <p>OAuth tokens are encrypted on your computer; account names and IDs are stored there without encryption.</p>
-<p>Clicking <strong>Disconnect</strong> in <strong>Settings &gt; Accounts</strong> deletes the tokens and account details stored on your computer immediately. It also asks Twitch to revoke the access. It does <strong>not</strong> revoke access at TikTok, Meta, or Kick, so remove Crema Clip in that platform's own settings too. If you remove access only on Twitch, Kick, TikTok, or Meta, Crema Clip does not delete its stored copy by itself; click Disconnect to delete it.</p>
+<p>Clicking <strong>Disconnect</strong> in <strong>Settings &gt; Accounts</strong> deletes the tokens and account details stored on your computer immediately. It also sends a remote token revocation request to Twitch, TikTok, and Meta (Facebook / Instagram). It does <strong>not</strong> revoke access at Kick, so remove Crema Clip in Kick's own settings too. If you remove access only on Twitch, Kick, TikTok, or Meta, Crema Clip does not delete its stored copy by itself; click Disconnect to delete it.</p>
+<h3 id="meta-data-deletion">Meta (Instagram &amp; Facebook) Data Deletion</h3>
+<p>Crema Clip is a desktop app: your Meta OAuth tokens, Page IDs, Instagram account IDs, and exported clips are stored locally on your computer, never in a Crema Clip cloud database.</p>
+<ul><li>
+<strong>Delete in Crema Clip:</strong> Open <strong>Settings &gt; Accounts</strong> and click <strong>Disconnect</strong> on the Meta / Instagram card. This deletes all locally stored Meta tokens and account details immediately and revokes permissions at Meta.
+</li><li>
+<strong>Delete via Facebook / Instagram:</strong> You can also remove Crema Clip under <strong>Facebook Settings &gt; Security and Login &gt; Business Integrations</strong>. Meta's Data Deletion Callback records no server-side user data to purge and returns a confirmation code for your request. For questions, contact <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>.
+</li></ul>
 <h2>4. Local AI vs. Optional Cloud AI Providers</h2>
 <ul><li>
 <strong>Local AI (default):</strong> Local models (such as Whisper for transcription, YuNet for face tracking, Tesseract for OCR, and optional local LLMs like SmolLM2 or Ollama) run entirely on your computer. No video, audio, or transcript data leaves your device.
