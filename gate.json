@@ -1,6 +1,14 @@
 {
   "steps": [
     {
+      "name": "instruction",
+      "fast": true,
+      "run": [
+        "python3",
+        "../project-toolkit/tools/instruction_check.py"
+      ]
+    },
+    {
       "name": "tree",
       "fast": true,
       "run": [
@@ -34,6 +42,25 @@
         "../project-toolkit/tools/a11y_check.py",
         "."
       ]
+    },
+    {
+      "name": "lint",
+      "fast": true,
+      "run": [
+        "python3",
+        "-c",
+        "from pathlib import Path\nfrom html.parser import HTMLParser\nimport sys\nclass Check(HTMLParser):\n def handle_starttag(self,tag,attrs):\n  value=dict(attrs).get('id')\n  if value and value in self.ids: raise SystemExit(f'{page}: duplicate id {value}')\n  if value:self.ids.add(value)\npages=list(Path(sys.argv[1]).rglob('*.html'))\nif not pages:raise SystemExit('Missing pages')\nfor page in pages:\n parser=Check()\n parser.ids=set()\n parser.feed(page.read_text(encoding='utf8'))\n parser.close()\n",
+        "."
+      ]
     }
+  ],
+  "profile": "site",
+  "required": [
+    "instruction",
+    "tree",
+    "secrets",
+    "ui",
+    "a11y",
+    "lint"
   ]
 }
