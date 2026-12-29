@@ -1,0 +1,21 @@
+# Crema Clip
+
+> Local AI stream clipper for Mac and Windows. It listens to a stream recording on your own computer and pulls out the moments worth posting. Coming soon.
+
+## What it does
+- Transcribes the whole stream locally
+- Cuts moments into vertical clips with word-by-word captions
+- Scores each clip and explains why it works
+- Makes versions for TikTok, Reels and Shorts
+
+## Facts
+- Platforms: Mac and Windows
+- Uploads needed: none. Cloud features stay off unless you turn them on
+- Peak memory: about 4 GB
+- Status: coming soon, with early tester updates in Discord
+- Made by: Stephen Kimball (Kings And Coffee)
+
+## Pages
+- Home: https://cremaclip.com/
+- Privacy Policy: https://cremaclip.com/privacy/
+- Terms of Use: https://cremaclip.com/terms/
