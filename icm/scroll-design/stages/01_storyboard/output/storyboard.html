@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crema Clip · Scroll storyboard</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(../../../../../assets/MonaSans-Variable.woff2);font-weight:200 900;font-stretch:75% 125%}
+@font-face{font-family:Outfit;src:url(../../../../../assets/Outfit-Variable.woff2);font-weight:100 900}
+:root{--bg:#140F0C;--ink:#16110E;--panel:#221A16;--fill:#2A211B;--line:#3A2E25;--cream:#F0E4D2;--muted:#AA9B8A;--amber:#E8A33D;--green:#7FCB7A}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font:17px/1.5 Outfit,sans-serif;margin:auto;width:min(1100px,90%)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header,footer{padding:24px 0}
+section{border-top:1px solid var(--line);padding:48px 0}
+h1,h2,h3,strong{font:800 clamp(28px,4vw,48px)/1.02 "Mona Sans",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:21px;white-space:nowrap}
+h3{font-size:24px}
+strong{display:block;font-size:clamp(34px,6vw,76px);max-width:17ch}
+b,mark,a{color:var(--amber);background:none}
+small{display:block;color:var(--amber);font:600 13px Outfit,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+p,footer,header span,.time{color:var(--muted)}
+p{max-width:65ch;margin:12px 0 24px}
+img{display:block;max-width:100%}
+.time{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.track{margin:32px 0 8px;background:var(--panel);border-radius:8px;overflow:hidden}
+.track img{width:100%;min-height:76px;object-fit:cover}
+.track:after{content:"";display:block;width:64%;height:3px;background:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+figure{margin:0;min-width:0}
+.scene{background:var(--panel);border-radius:16px;display:grid;align-content:center;justify-items:center;gap:16px;height:300px;margin-bottom:20px;padding:16px;text-align:center}
+.scene img{max-height:196px;border-radius:6px}
+.scene .wave{width:100%;height:44px;object-fit:cover}
+.trim{width:80%;border-inline:6px solid var(--amber);background:var(--fill);padding:4px}
+.score{font-size:56px;color:var(--amber)}
+meter{width:100%;accent-color:var(--amber)}
+.fan{display:flex;justify-content:center;gap:8px;padding:24px 0 12px}
+.fan figure{width:min(26%,136px);text-align:center}
+.fan img{border-radius:8px;margin-bottom:8px}
+.fan figure:first-child{transform:rotate(-9deg) translateY(12px)}
+.fan figure:last-child{transform:rotate(9deg) translateY(12px)}
+.mac{border:3px solid var(--muted);border-radius:10px;padding:32px;text-align:center;color:var(--green);border-bottom-width:10px}
+.cta{background:var(--amber);color:var(--ink);font-weight:600;padding:14px 24px;border-radius:8px}
+footer{border-top:1px solid var(--line);font-size:15px}
+@media(max-width:767px){.grid{grid-template-columns:1fr}.scene{height:270px}section{padding:32px 0}}
+@media(prefers-reduced-motion:reduce){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><h1>Crema Clip</h1><span>Scroll storyboard · Static sketches</span><a href="summary.md">Capture list</a></header>
+<main>
+<section><small>01 / Pour</small>
+<h2><strong>Find the clip in the whole stream.</strong></h2>
+<div class="track"><img src="../../../../../assets/story/timeline-stream.svg" alt="An amber line extends across a three-hour stream"></div>
+<div class="time"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span></div>
+<p>As the page scrolls, a single amber line fills the timeline.</p></section>
+<section><small>02 / One pinned scene</small><h2>Find the moment</h2>
+<p>Three screens at most. The same shot carries through each frame. Transcript and scores are illustrative.</p>
+<div class="grid">
+<figure><div class="scene"><div class="time" style="width:100%"><b>01</b><b>02</b><b>03</b></div>
+<img class="wave" src="../../../../../assets/story/waveform.svg" alt="Three moment markers above the waveform">
+<div>He’s still at half court.<br><mark>He takes the shot.</mark><br>It’s in!</div></div>
+<figcaption><h3>Listen</h3><p>Words light up as the waveform slides past. Three moments rise into view.</p></figcaption></figure>
+<figure><div class="scene"><img src="../../../../../assets/story/clip-still.svg" alt="Basketball shot cropped to 9:16">
+<div class="trim">He takes <mark>the shot.</mark></div></div>
+<figcaption><h3>Cut</h3><p>The shot snaps into 9:16. Handles close around the action as captions follow the audio.</p></figcaption></figure>
+<figure><div class="scene"><strong class="score">92</strong><meter min="0" max="100" value="92" aria-label="Example score">92/100</meter>
+<div><b>Hook</b> · From half court?<br><b>Payoff</b> · Nothing but net.</div></div>
+<figcaption><h3>Pick</h3><p>The score slides in beside the clip and explains why this moment works.</p></figcaption></figure>
+</div></section>
+<section><small>03 / Ship</small><h2>One cut, three ways out.</h2>
+<div class="fan">
+<figure><img src="../../../../../assets/story/clip-still.svg" alt=""><figcaption>Export</figcaption></figure>
+<figure><img src="../../../../../assets/story/clip-still.svg" alt=""><figcaption>Upload</figcaption></figure>
+<figure><img src="../../../../../assets/story/clip-still.svg" alt=""><figcaption>Publish</figcaption></figure>
+</div><p>The three versions fan out, then settle into their platform frames.</p></section>
+<section class="row"><div><small>04 / Local first</small><h2>Runs on your Mac.</h2>
+<p>Cloud optional. Show measured CPU and memory use here after testing.</p></div>
+<div class="mac">On this Mac<br><span style="color:var(--cream)">CPU — &nbsp; RAM —</span></div></section>
+<section class="row"><div><small>05 / Download</small><h2>Crema Clip</h2><p>Launch sketch only. Keep “Coming soon” until release.</p></div>
+<span class="cta">Download for Mac</span></section>
+</main><footer>Reduced motion or below 768 px · Stack still frames in reading order. No pinning or hidden text. Local first and Download always stay still.</footer>
+</body></html>
