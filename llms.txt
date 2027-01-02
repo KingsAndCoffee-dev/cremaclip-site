@@ -17,5 +17,7 @@
 
 ## Pages
 - Home: https://cremaclip.com/
+- Pricing: https://cremaclip.com/pricing/
+- Licence & Devices: https://cremaclip.com/licence/
 - Privacy Policy: https://cremaclip.com/privacy/
 - Terms of Use: https://cremaclip.com/terms/
