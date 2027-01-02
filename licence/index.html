@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licence &amp; Devices · Crema Clip</title>
+<meta name="description" content="Check your Crema Clip licence status and manage which computers use your 2 seats.">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://cremaclip.com/licence/">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<main class="narrow">
+  <nav class="site-nav" aria-label="Primary">
+    <a class="brand-link" href="/">Crema Clip</a>
+    <a href="/pricing/">Pricing</a>
+    <a href="/licence/" aria-current="page">Licence</a>
+    <a href="/terms/">Terms</a>
+    <a href="/privacy/">Privacy</a>
+  </nav>
+
+  <h1>Manage your licence.</h1>
+  <p class="lede">Check your plan status and free up a computer seat anytime. Each paid licence supports up to 2 computers.</p>
+
+  <section class="panel" aria-labelledby="lookup-heading">
+    <h2 id="lookup-heading">Look up a licence key</h2>
+    <p class="muted">Your key is sent only to the Crema Clip licensing service and is not stored in this browser.</p>
+
+    <form id="lookup-form" class="form-row" novalidate>
+      <div class="field">
+        <label for="licence-key">Licence key</label>
+        <input
+          id="licence-key"
+          name="licenceKey"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          required
+        >
+      </div>
+      <button type="submit" id="lookup-btn" class="btn-primary">Look up licence</button>
+    </form>
+
+    <p id="lookup-error" class="error-text" role="alert" hidden></p>
+    <p id="lookup-status" class="ok-text" role="status" hidden></p>
+  </section>
+
+  <section id="licence-details" class="panel" style="margin-top: 20px;" hidden aria-labelledby="details-heading">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+      <h2 id="details-heading" style="margin: 0;">Licence status</h2>
+      <span id="status-badge" class="status-badge"></span>
+    </div>
+
+    <div class="kv-grid">
+      <div class="kv-item">
+        <span class="kv-label">Plan</span>
+        <span class="kv-val" id="val-tier">—</span>
+      </div>
+      <div class="kv-item">
+        <span class="kv-label">Computers used</span>
+        <span class="kv-val" id="val-seats">—</span>
+      </div>
+      <div class="kv-item" id="row-paid-until">
+        <span class="kv-label" id="lbl-paid-until">Paid through</span>
+        <span class="kv-val" id="val-paid-until">—</span>
+      </div>
+    </div>
+
+    <p id="cancel-note" class="muted" hidden></p>
+
+    <div class="row-actions" style="justify-content: space-between; margin-bottom: 8px;">
+      <h3 style="margin: 0;">Activated computers</h3>
+      <button type="button" id="clear-btn" class="btn-secondary" style="min-height: 36px; padding: 0 14px; font-size: 14px;">Check another key</button>
+    </div>
+
+    <p id="devices-empty" class="muted" hidden>No computers are using this licence right now. Paste your key in Crema Clip under Settings &rarr; Help &rarr; Licence to activate.</p>
+    <ul id="devices-list" class="device-list"></ul>
+  </section>
+
+  <section class="section-band" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Common questions</h2>
+    <p class="muted"><strong>Lost access to an old computer?</strong> Remove it above to free its seat immediately, then activate your new machine in Crema Clip.</p>
+    <p class="muted"><strong>Need a copy of your key?</strong> Check your Stripe receipt email, or contact <a href="mailto:info@cremaclip.com">info@cremaclip.com</a> from the email used at checkout.</p>
+  </section>
+
+  <footer>
+    <span>© 2027 Stephen Kimball (Kings And Coffee)</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/pricing/">Pricing</a>
+      <a href="/terms/">Terms of Use</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>
+    </nav>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const API_BASE = "https://crema-invite.stephenkingnit.workers.dev";
+  const form = document.getElementById("lookup-form");
+  const keyInput = document.getElementById("licence-key");
+  const lookupBtn = document.getElementById("lookup-btn");
+  const errEl = document.getElementById("lookup-error");
+  const statusEl = document.getElementById("lookup-status");
+  const detailsPanel = document.getElementById("licence-details");
+  const statusBadge = document.getElementById("status-badge");
+  const valTier = document.getElementById("val-tier");
+  const valSeats = document.getElementById("val-seats");
+  const rowPaidUntil = document.getElementById("row-paid-until");
+  const lblPaidUntil = document.getElementById("lbl-paid-until");
+  const valPaidUntil = document.getElementById("val-paid-until");
+  const cancelNote = document.getElementById("cancel-note");
+  const devicesEmpty = document.getElementById("devices-empty");
+  const devicesList = document.getElementById("devices-list");
+  const clearBtn = document.getElementById("clear-btn");
+
+  let activeKey = "";
+
+  function formatKey(raw) {
+    const clean = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+    return (clean.match(/.{1,4}/g) || []).join("-");
+  }
+
+  function cleanLength(raw) {
+    return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "").length;
+  }
+
+  function formatDate(unixSec) {
+    if (!unixSec) return "—";
+    return new Date(unixSec * 1000).toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+  }
+
+  function tierLabel(tier) {
+    if (tier === "monthly") return "Pro Monthly";
+    if (tier === "yearly") return "Pro Yearly";
+    if (tier === "lifetime") return "Pro Lifetime";
+    return tier || "Pro";
+  }
+
+  function statusInfo(status) {
+    switch (status) {
+      case "active": return { text: "Active", cls: "" };
+      case "past_due": return { text: "Payment past due", cls: "warn" };
+      case "canceled": return { text: "Canceled (until period end)", cls: "warn" };
+      case "expired": return { text: "Expired", cls: "off" };
+      case "refunded": return { text: "Refunded", cls: "off" };
+      case "disputed": return { text: "Paused (dispute)", cls: "off" };
+      case "revoked": return { text: "Revoked", cls: "off" };
+      default: return { text: String(status || "Unknown"), cls: "warn" };
+    }
+  }
+
+  function errorMessage(code) {
+    switch (code) {
+      case "bad_request": return "Enter a valid licence key.";
+      case "unknown_key": return "That licence key was not found. Check it and try again.";
+      case "rate_limited": return "Too many attempts. Wait a few minutes and try again.";
+      default: return "Could not reach the licensing service. Try again in a minute.";
+    }
+  }
+
+  function setError(msg) {
+    errEl.textContent = msg;
+    errEl.hidden = !msg;
+  }
+
+  function setOk(msg) {
+    statusEl.textContent = msg;
+    statusEl.hidden = !msg;
+  }
+
+  async function postWorker(path, body) {
+    const res = await fetch(API_BASE + path, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      data = {};
+    }
+    if (!res.ok) {
+      const err = new Error(data.error || "server");
+      err.code = data.error || "server";
+      throw err;
+    }
+    return data;
+  }
+
+  function renderDetails(data) {
+    detailsPanel.hidden = false;
+    const info = statusInfo(data.status);
+    statusBadge.textContent = "";
+    const dot = document.createElement("span");
+    dot.className = "status-dot" + (info.cls ? " " + info.cls : "");
+    dot.setAttribute("aria-hidden", "true");
+    statusBadge.appendChild(dot);
+    statusBadge.appendChild(document.createTextNode(info.text));
+
+    valTier.textContent = tierLabel(data.tier);
+    const devices = Array.isArray(data.devices) ? data.devices : [];
+    const maxDevices = Number(data.max_devices || 2);
+    valSeats.textContent = devices.length + " of " + maxDevices;
+
+    if (data.tier === "lifetime" && !data.paid_until) {
+      rowPaidUntil.hidden = false;
+      lblPaidUntil.textContent = "Billing";
+      valPaidUntil.textContent = "One-time";
+    } else if (data.paid_until) {
+      rowPaidUntil.hidden = false;
+      lblPaidUntil.textContent = data.cancel_at_period_end ? "Ends on" : "Paid through";
+      valPaidUntil.textContent = formatDate(data.paid_until);
+    } else {
+      rowPaidUntil.hidden = true;
+    }
+
+    if (data.cancel_at_period_end) {
+      cancelNote.textContent = "This subscription is set not to renew. Pro remains active until " + formatDate(data.paid_until) + ".";
+      cancelNote.hidden = false;
+    } else {
+      cancelNote.hidden = true;
+    }
+
+    devicesList.textContent = "";
+    devicesEmpty.hidden = devices.length > 0;
+
+    for (const device of devices) {
+      const li = document.createElement("li");
+      li.className = "device-row";
+
+      const infoDiv = document.createElement("div");
+      infoDiv.className = "device-info";
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "device-name";
+      const shortId = String(device.install_id || "").slice(0, 8);
+      nameEl.textContent = device.label ? device.label : "Computer (" + shortId + ")";
+
+      const metaEl = document.createElement("span");
+      metaEl.className = "device-meta";
+      const parts = [
+        "ID " + shortId,
+        device.app_version ? "v" + device.app_version : "",
+        device.last_seen ? "Last seen " + formatDate(device.last_seen) : "",
+      ].filter(Boolean);
+      metaEl.textContent = parts.join(" · ");
+
+      infoDiv.appendChild(nameEl);
+      infoDiv.appendChild(metaEl);
+
+      const actionsDiv = document.createElement("div");
+      actionsDiv.className = "row-actions";
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn-danger";
+      removeBtn.textContent = "Remove";
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.className = "btn-danger";
+      confirmBtn.textContent = "Confirm remove";
+      confirmBtn.hidden = true;
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "btn-secondary";
+      cancelBtn.style.minHeight = "36px";
+      cancelBtn.style.padding = "0 14px";
+      cancelBtn.style.fontSize = "14px";
+      cancelBtn.textContent = "Cancel";
+      cancelBtn.hidden = true;
+
+      removeBtn.addEventListener("click", () => {
+        removeBtn.hidden = true;
+        confirmBtn.hidden = false;
+        cancelBtn.hidden = false;
+      });
+
+      cancelBtn.addEventListener("click", () => {
+        confirmBtn.hidden = true;
+        cancelBtn.hidden = true;
+        removeBtn.hidden = false;
+      });
+
+      confirmBtn.addEventListener("click", async () => {
+        confirmBtn.disabled = true;
+        cancelBtn.disabled = true;
+        setError("");
+        setOk("");
+        try {
+          await postWorker("/v1/licence/devices/remove", {
+            key: activeKey,
+            install_id: device.install_id,
+          });
+          const refreshed = await postWorker("/v1/licence/devices", { key: activeKey });
+          renderDetails(refreshed);
+          setOk("Computer removed. That seat is now free.");
+        } catch (err) {
+          setError(errorMessage(err && err.code));
+          confirmBtn.disabled = false;
+          cancelBtn.disabled = false;
+        }
+      });
+
+      actionsDiv.appendChild(removeBtn);
+      actionsDiv.appendChild(confirmBtn);
+      actionsDiv.appendChild(cancelBtn);
+
+      li.appendChild(infoDiv);
+      li.appendChild(actionsDiv);
+      devicesList.appendChild(li);
+    }
+  }
+
+  keyInput.addEventListener("input", () => {
+    keyInput.value = formatKey(keyInput.value);
+    setError("");
+    setOk("");
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const raw = keyInput.value.trim();
+    setError("");
+    setOk("");
+    if (cleanLength(raw) < 12) {
+      setError(errorMessage("bad_request"));
+      return;
+    }
+    lookupBtn.disabled = true;
+    lookupBtn.textContent = "Checking…";
+    try {
+      const data = await postWorker("/v1/licence/devices", { key: raw });
+      activeKey = raw;
+      renderDetails(data);
+    } catch (err) {
+      setError(errorMessage(err && err.code));
+      detailsPanel.hidden = true;
+    } finally {
+      lookupBtn.disabled = false;
+      lookupBtn.textContent = "Look up licence";
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    activeKey = "";
+    keyInput.value = "";
+    detailsPanel.hidden = true;
+    setError("");
+    setOk("");
+    keyInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
